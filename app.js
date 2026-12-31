@@ -21,6 +21,7 @@ const parishGreetingInput = document.getElementById('parishGreetingInput');
 const greetingInput = document.getElementById('greetingInput');
 const senderInput = document.getElementById('senderInput');
 const newYearPresetBtn = document.getElementById('newYearPresetBtn');
+const feastPresetBtn = document.getElementById('feastPresetBtn');
 const defaultPresetBtn = document.getElementById('defaultPresetBtn');
 const logoFile = document.getElementById('logoFile');
 const clearLogoBtn = document.getElementById('clearLogoBtn');
@@ -209,6 +210,17 @@ if (newYearPresetBtn) {
       parishGreetingInput.value = '2027년 새해, 주님의 은총과 평화가 가득하시길 기원합니다';
     } else {
       greetingInput.value = '2027년 새해에도 주님의 평화가 늘 함께하시길 기도합니다';
+    }
+    renderPreview();
+  });
+}
+
+if (feastPresetBtn) {
+  feastPresetBtn.addEventListener('click', () => {
+    if (state.mode === 'parish') {
+      parishGreetingInput.value = '영명축일을 진심으로 축하드립니다 · 주님의 은총 가득하시길';
+    } else {
+      greetingInput.value = '영명축일을 진심으로 축하합니다! 주님의 은총이 늘 함께하시길';
     }
     renderPreview();
   });

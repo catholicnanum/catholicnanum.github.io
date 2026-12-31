@@ -58,7 +58,8 @@
 
       <div class="preset-row">
         <span class="preset-label">추천 문구</span>
-        <button type="button" id="newYearPresetBtn" class="preset-chip preset-newyear">🎍 2027 새해 인사 넣기</button>
+        <button type="button" id="newYearPresetBtn" class="preset-chip preset-newyear">🎍 2027 새해 인사</button>
+        <button type="button" id="feastPresetBtn" class="preset-chip">✝️ 영명축일 축하</button>
         <button type="button" id="defaultPresetBtn" class="preset-chip">✨ 기본 문구</button>
       </div>
 
@@ -104,8 +105,8 @@
 
       <div id="personalFields" class="field-group" style="display:none;">
         <label>
-          <span>전하고 싶은 한 줄 인사</span>
-          <input type="text" id="greetingInput" placeholder="예: 오늘도 주님의 평화가 함께하시길 기도합니다" value="오늘도 주님의 평화가 함께하시길 기도합니다" maxlength="36" />
+          <span>전하고 싶은 한 줄 인사 <small>(새해 · 영명축일 · 감사 인사 등)</small></span>
+          <input type="text" id="greetingInput" placeholder="예: 2027년 새해에도 주님의 평화가 함께하시길 기도합니다" value="오늘도 주님의 평화가 함께하시길 기도합니다" maxlength="38" />
         </label>
         <label>
           <span>보내는 사람 (이름 · 세례명)</span>
@@ -160,6 +161,6 @@
   </footer>
 
   <script src="vendor/ffmpeg/ffmpeg.js"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
