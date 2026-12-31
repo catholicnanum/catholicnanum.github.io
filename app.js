@@ -67,41 +67,63 @@ function drawEndingCard(targetCtx, W, H, alpha = 1.0) {
     const greetLines = pGreet ? pGreet.split('\n').filter(l => l.trim()).length : 0;
 
     if (state.logoImg) {
-      const maxH = 100 * scale;
-      const maxW = 340 * scale;
+      const maxH = 92 * scale;
+      const maxW = 320 * scale;
       const r = Math.min(maxW / state.logoImg.width, maxH / state.logoImg.height);
       const dw = state.logoImg.width * r;
       const dh = state.logoImg.height * r;
-      targetCtx.drawImage(state.logoImg, (W - dw) / 2, H * (pGreet ? 0.25 : 0.36) - dh / 2, dw, dh);
-
-      if (diocese) {
-        targetCtx.fillStyle = '#fceac2';
-        targetCtx.font = `700 ${Math.round(25 * scale)}px "Nanum Myeongjo", serif`;
-        targetCtx.fillText(diocese, W / 2, H * (pGreet ? 0.44 : 0.58));
-      }
-      targetCtx.fillStyle = '#ffffff';
-      targetCtx.font = `800 ${Math.round(50 * scale)}px "Nanum Myeongjo", serif`;
-      targetCtx.fillText(parish, W / 2, H * (pGreet ? (diocese ? 0.525 : 0.475) : (diocese ? 0.655 : 0.60)));
 
       if (pGreet) {
-        targetCtx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-        targetCtx.font = `700 ${Math.round(32 * scale)}px "Nanum Myeongjo", serif`;
-        drawMultiLine(targetCtx, pGreet, W / 2, H * (greetLines > 1 ? 0.66 : 0.69), 46 * scale);
+        // Greeting ON TOP, then Logo + Diocese + Parish signature BELOW!
+        targetCtx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        targetCtx.font = `700 ${Math.round(33 * scale)}px "Nanum Myeongjo", serif`;
+        drawMultiLine(targetCtx, pGreet, W / 2, H * (greetLines > 1 ? 0.22 : 0.26), 48 * scale);
+
+        targetCtx.drawImage(state.logoImg, (W - dw) / 2, H * 0.49 - dh / 2, dw, dh);
+
+        if (diocese) {
+          targetCtx.fillStyle = '#fceac2';
+          targetCtx.font = `700 ${Math.round(25 * scale)}px "Nanum Myeongjo", serif`;
+          targetCtx.fillText(diocese, W / 2, H * 0.65);
+        }
+        targetCtx.fillStyle = '#ffffff';
+        targetCtx.font = `800 ${Math.round(50 * scale)}px "Nanum Myeongjo", serif`;
+        targetCtx.fillText(parish, W / 2, H * (diocese ? 0.735 : 0.68));
+      } else {
+        targetCtx.drawImage(state.logoImg, (W - dw) / 2, H * 0.36 - dh / 2, dw, dh);
+        if (diocese) {
+          targetCtx.fillStyle = '#fceac2';
+          targetCtx.font = `700 ${Math.round(25 * scale)}px "Nanum Myeongjo", serif`;
+          targetCtx.fillText(diocese, W / 2, H * 0.58);
+        }
+        targetCtx.fillStyle = '#ffffff';
+        targetCtx.font = `800 ${Math.round(50 * scale)}px "Nanum Myeongjo", serif`;
+        targetCtx.fillText(parish, W / 2, H * (diocese ? 0.655 : 0.60));
       }
     } else {
-      if (diocese) {
-        targetCtx.fillStyle = '#fceac2';
-        targetCtx.font = `700 ${Math.round(28 * scale)}px "Nanum Myeongjo", serif`;
-        targetCtx.fillText(diocese, W / 2, H * (pGreet ? 0.33 : 0.47));
-      }
-      targetCtx.fillStyle = '#ffffff';
-      targetCtx.font = `800 ${Math.round(62 * scale)}px "Nanum Myeongjo", serif`;
-      targetCtx.fillText(parish, W / 2, H * (pGreet ? (diocese ? 0.425 : 0.38) : (diocese ? 0.545 : 0.50)));
-
       if (pGreet) {
-        targetCtx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-        targetCtx.font = `700 ${Math.round(35 * scale)}px "Nanum Myeongjo", serif`;
-        drawMultiLine(targetCtx, pGreet, W / 2, H * (greetLines > 1 ? 0.585 : 0.61), 52 * scale);
+        // Greeting ON TOP, then Diocese + Parish signature BELOW!
+        targetCtx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        targetCtx.font = `700 ${Math.round(37 * scale)}px "Nanum Myeongjo", serif`;
+        drawMultiLine(targetCtx, pGreet, W / 2, H * (greetLines > 1 ? 0.30 : 0.35), 54 * scale);
+
+        if (diocese) {
+          targetCtx.fillStyle = '#fceac2';
+          targetCtx.font = `700 ${Math.round(28 * scale)}px "Nanum Myeongjo", serif`;
+          targetCtx.fillText(diocese, W / 2, H * 0.585);
+        }
+        targetCtx.fillStyle = '#ffffff';
+        targetCtx.font = `800 ${Math.round(62 * scale)}px "Nanum Myeongjo", serif`;
+        targetCtx.fillText(parish, W / 2, H * (diocese ? 0.675 : 0.625));
+      } else {
+        if (diocese) {
+          targetCtx.fillStyle = '#fceac2';
+          targetCtx.font = `700 ${Math.round(28 * scale)}px "Nanum Myeongjo", serif`;
+          targetCtx.fillText(diocese, W / 2, H * 0.47);
+        }
+        targetCtx.fillStyle = '#ffffff';
+        targetCtx.font = `800 ${Math.round(62 * scale)}px "Nanum Myeongjo", serif`;
+        targetCtx.fillText(parish, W / 2, H * (diocese ? 0.545 : 0.50));
       }
     }
   } else {
