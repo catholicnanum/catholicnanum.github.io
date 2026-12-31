@@ -3,12 +3,15 @@ const VIDEO_BASE_URL = window.VIDEO_BASE_URL || 'videos';
 
 const state = {
   campaignId: 'shim',
+  ratio: '16:9',
   videoSrc: `${VIDEO_BASE_URL}/shim_body.mp4`,
   mode: 'parish', // 'parish' | 'personal'
   bgColor: '#000000',
   logoImg: null,
   isPreviewing: false
 };
+
+const stageWrap = document.querySelector('.stage-wrap');
 
 const canvas = document.getElementById('previewCanvas');
 const ctx = canvas.getContext('2d');
@@ -58,7 +61,9 @@ function drawEndingCard(targetCtx, W, H, alpha = 1.0) {
   targetCtx.textAlign = 'center';
   targetCtx.textBaseline = 'middle';
 
-  const scale = W / 1280;
+  const isPortrait = H > W;
+  const scale = isPortrait ? (W / 1080) * 1.05 : (W / 1280);
+  const maxTextW = W * 0.88;
 
   if (state.mode === 'parish') {
     const diocese = dioceseInput.value.trim();
@@ -67,63 +72,61 @@ function drawEndingCard(targetCtx, W, H, alpha = 1.0) {
     const greetLines = pGreet ? pGreet.split('\n').filter(l => l.trim()).length : 0;
 
     if (state.logoImg) {
-      const maxH = 92 * scale;
-      const maxW = 320 * scale;
+      const maxH = (isPortrait ? 130 : 92) * scale;
+      const maxW = (isPortrait ? 420 : 320) * scale;
       const r = Math.min(maxW / state.logoImg.width, maxH / state.logoImg.height);
       const dw = state.logoImg.width * r;
       const dh = state.logoImg.height * r;
 
       if (pGreet) {
-        // Greeting ON TOP, then Logo + Diocese + Parish signature BELOW!
         targetCtx.fillStyle = 'rgba(255, 255, 255, 0.96)';
-        targetCtx.font = `700 ${Math.round(33 * scale)}px "Nanum Myeongjo", serif`;
-        drawMultiLine(targetCtx, pGreet, W / 2, H * (greetLines > 1 ? 0.22 : 0.26), 48 * scale);
+        targetCtx.font = `700 ${Math.round((isPortrait ? 42 : 33) * scale)}px "Nanum Myeongjo", serif`;
+        drawMultiLine(targetCtx, pGreet, W / 2, H * (isPortrait ? 0.34 : (greetLines > 1 ? 0.22 : 0.26)), (isPortrait ? 64 : 48) * scale);
 
-        targetCtx.drawImage(state.logoImg, (W - dw) / 2, H * 0.49 - dh / 2, dw, dh);
+        targetCtx.drawImage(state.logoImg, (W - dw) / 2, H * (isPortrait ? 0.50 : 0.49) - dh / 2, dw, dh);
 
         if (diocese) {
           targetCtx.fillStyle = '#fceac2';
-          targetCtx.font = `700 ${Math.round(25 * scale)}px "Nanum Myeongjo", serif`;
-          targetCtx.fillText(diocese, W / 2, H * 0.65);
+          targetCtx.font = `700 ${Math.round((isPortrait ? 34 : 25) * scale)}px "Nanum Myeongjo", serif`;
+          targetCtx.fillText(diocese, W / 2, H * (isPortrait ? 0.59 : 0.65), maxTextW);
         }
         targetCtx.fillStyle = '#ffffff';
-        targetCtx.font = `800 ${Math.round(50 * scale)}px "Nanum Myeongjo", serif`;
-        targetCtx.fillText(parish, W / 2, H * (diocese ? 0.735 : 0.68));
+        targetCtx.font = `800 ${Math.round((isPortrait ? 68 : 50) * scale)}px "Nanum Myeongjo", serif`;
+        targetCtx.fillText(parish, W / 2, H * (isPortrait ? (diocese ? 0.65 : 0.61) : (diocese ? 0.735 : 0.68)), maxTextW);
       } else {
-        targetCtx.drawImage(state.logoImg, (W - dw) / 2, H * 0.36 - dh / 2, dw, dh);
+        targetCtx.drawImage(state.logoImg, (W - dw) / 2, H * (isPortrait ? 0.41 : 0.36) - dh / 2, dw, dh);
         if (diocese) {
           targetCtx.fillStyle = '#fceac2';
-          targetCtx.font = `700 ${Math.round(25 * scale)}px "Nanum Myeongjo", serif`;
-          targetCtx.fillText(diocese, W / 2, H * 0.58);
+          targetCtx.font = `700 ${Math.round((isPortrait ? 34 : 25) * scale)}px "Nanum Myeongjo", serif`;
+          targetCtx.fillText(diocese, W / 2, H * (isPortrait ? 0.52 : 0.58), maxTextW);
         }
         targetCtx.fillStyle = '#ffffff';
-        targetCtx.font = `800 ${Math.round(50 * scale)}px "Nanum Myeongjo", serif`;
-        targetCtx.fillText(parish, W / 2, H * (diocese ? 0.655 : 0.60));
+        targetCtx.font = `800 ${Math.round((isPortrait ? 72 : 50) * scale)}px "Nanum Myeongjo", serif`;
+        targetCtx.fillText(parish, W / 2, H * (isPortrait ? (diocese ? 0.58 : 0.54) : (diocese ? 0.655 : 0.60)), maxTextW);
       }
     } else {
       if (pGreet) {
-        // Greeting ON TOP, then Diocese + Parish signature BELOW!
         targetCtx.fillStyle = 'rgba(255, 255, 255, 0.96)';
-        targetCtx.font = `700 ${Math.round(37 * scale)}px "Nanum Myeongjo", serif`;
-        drawMultiLine(targetCtx, pGreet, W / 2, H * (greetLines > 1 ? 0.30 : 0.35), 54 * scale);
+        targetCtx.font = `700 ${Math.round((isPortrait ? 44 : 37) * scale)}px "Nanum Myeongjo", serif`;
+        drawMultiLine(targetCtx, pGreet, W / 2, H * (isPortrait ? 0.38 : (greetLines > 1 ? 0.30 : 0.35)), (isPortrait ? 68 : 54) * scale);
 
         if (diocese) {
           targetCtx.fillStyle = '#fceac2';
-          targetCtx.font = `700 ${Math.round(28 * scale)}px "Nanum Myeongjo", serif`;
-          targetCtx.fillText(diocese, W / 2, H * 0.585);
+          targetCtx.font = `700 ${Math.round((isPortrait ? 36 : 28) * scale)}px "Nanum Myeongjo", serif`;
+          targetCtx.fillText(diocese, W / 2, H * (isPortrait ? 0.545 : 0.585), maxTextW);
         }
         targetCtx.fillStyle = '#ffffff';
-        targetCtx.font = `800 ${Math.round(62 * scale)}px "Nanum Myeongjo", serif`;
-        targetCtx.fillText(parish, W / 2, H * (diocese ? 0.675 : 0.625));
+        targetCtx.font = `800 ${Math.round((isPortrait ? 78 : 62) * scale)}px "Nanum Myeongjo", serif`;
+        targetCtx.fillText(parish, W / 2, H * (isPortrait ? (diocese ? 0.605 : 0.57) : (diocese ? 0.675 : 0.625)), maxTextW);
       } else {
         if (diocese) {
           targetCtx.fillStyle = '#fceac2';
-          targetCtx.font = `700 ${Math.round(28 * scale)}px "Nanum Myeongjo", serif`;
-          targetCtx.fillText(diocese, W / 2, H * 0.47);
+          targetCtx.font = `700 ${Math.round((isPortrait ? 36 : 28) * scale)}px "Nanum Myeongjo", serif`;
+          targetCtx.fillText(diocese, W / 2, H * 0.47, maxTextW);
         }
         targetCtx.fillStyle = '#ffffff';
-        targetCtx.font = `800 ${Math.round(62 * scale)}px "Nanum Myeongjo", serif`;
-        targetCtx.fillText(parish, W / 2, H * (diocese ? 0.545 : 0.50));
+        targetCtx.font = `800 ${Math.round((isPortrait ? 80 : 62) * scale)}px "Nanum Myeongjo", serif`;
+        targetCtx.fillText(parish, W / 2, H * (diocese ? 0.545 : 0.50), maxTextW);
       }
     }
   } else {
@@ -132,17 +135,17 @@ function drawEndingCard(targetCtx, W, H, alpha = 1.0) {
     const gLines = greeting.split('\n').filter(l => l.trim()).length;
 
     targetCtx.fillStyle = '#ffffff';
-    targetCtx.font = `700 ${Math.round(40 * scale)}px "Nanum Myeongjo", serif`;
-    drawMultiLine(targetCtx, greeting, W / 2, H * (gLines > 1 ? 0.38 : 0.42), 58 * scale);
+    targetCtx.font = `700 ${Math.round((isPortrait ? 46 : 40) * scale)}px "Nanum Myeongjo", serif`;
+    drawMultiLine(targetCtx, greeting, W / 2, H * (isPortrait ? 0.40 : (gLines > 1 ? 0.38 : 0.42)), (isPortrait ? 70 : 58) * scale);
 
     targetCtx.fillStyle = '#fceac2';
-    targetCtx.font = `800 ${Math.round(52 * scale)}px "Nanum Myeongjo", serif`;
-    targetCtx.fillText(sender, W / 2, H * (gLines > 1 ? 0.625 : 0.585));
+    targetCtx.font = `800 ${Math.round((isPortrait ? 66 : 52) * scale)}px "Nanum Myeongjo", serif`;
+    targetCtx.fillText(sender, W / 2, H * (isPortrait ? 0.575 : (gLines > 1 ? 0.625 : 0.585)), maxTextW);
   }
 
   // Subtle Catholic provenance watermark at bottom
   targetCtx.fillStyle = 'rgba(255, 255, 255, 0.42)';
-  targetCtx.font = `400 ${Math.round(16 * scale)}px "Nanum Myeongjo", serif`;
+  targetCtx.font = `400 ${Math.round((isPortrait ? 24 : 16) * scale)}px "Nanum Myeongjo", serif`;
   targetCtx.fillText('가톨릭 나눔영상', W / 2, H * 0.90);
 
   targetCtx.restore();
@@ -156,10 +159,19 @@ function renderPreview() {
 // Event bindings
 document.querySelectorAll('.campaign-btn').forEach(btn => {
   btn.addEventListener('click', () => {
+    if (btn.disabled) return;
     document.querySelectorAll('.campaign-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     state.campaignId = btn.dataset.id;
+    state.ratio = btn.dataset.ratio || '16:9';
     state.videoSrc = `${VIDEO_BASE_URL}/${btn.dataset.id}_body.mp4`;
+    if (state.ratio === '9:16') {
+      canvas.width = 540; canvas.height = 960;
+      if (stageWrap) stageWrap.classList.add('portrait');
+    } else {
+      canvas.width = 1280; canvas.height = 720;
+      if (stageWrap) stageWrap.classList.remove('portrait');
+    }
     stopPreviewPlayback();
     renderPreview();
   });
@@ -331,16 +343,15 @@ playEndingBtn.addEventListener('click', async () => {
     } else {
       if (!endingPhaseStart) endingPhaseStart = performance.now();
       const elapsed = (performance.now() - endingPhaseStart) / 1000;
-      if (elapsed >= 6.2) {
+      if (elapsed >= 6.8) {
         stopPreviewPlayback();
         return;
       }
       let a = 0;
-      if (elapsed < 0.35) a = 0;
-      else if (elapsed < 1.95) a = (elapsed - 0.35) / 1.6;
-      else if (elapsed < 4.95) a = 1.0;
-      else a = Math.max(0, 1.0 - (elapsed - 4.95) / 1.25);
-      // Smoothstep easing for silky fade
+      if (elapsed < 0.85) a = 0;
+      else if (elapsed < 2.45) a = (elapsed - 0.85) / 1.6;
+      else if (elapsed < 5.55) a = 1.0;
+      else a = Math.max(0, 1.0 - (elapsed - 5.55) / 1.25);
       const smoothA = a * a * (3 - 2 * a);
       drawEndingCard(ctx, canvas.width, canvas.height, smoothA);
       rafId = requestAnimationFrame(tick);
@@ -349,11 +360,13 @@ playEndingBtn.addEventListener('click', async () => {
   tick();
 });
 
-// Download crisp 1920x1080 ending card PNG
+// Download crisp ending card PNG (1920x1080 or 1080x1920 matching selected video!)
 downloadCardBtn.addEventListener('click', () => {
   const c = document.createElement('canvas');
-  c.width = 1920; c.height = 1080;
-  drawEndingCard(c.getContext('2d'), 1920, 1080, 1.0);
+  const outW = state.ratio === '9:16' ? 1080 : 1920;
+  const outH = state.ratio === '9:16' ? 1920 : 1080;
+  c.width = outW; c.height = outH;
+  drawEndingCard(c.getContext('2d'), outW, outH, 1.0);
   const a = document.createElement('a');
   const label = state.mode === 'parish' ? (parishInput.value.trim() || '성당') : (senderInput.value.trim() || '나눔');
   a.download = `가톨릭나눔영상_${state.campaignId}_${label}_엔딩카드.png`;
@@ -400,8 +413,10 @@ exportVideoBtn.addEventListener('click', async () => {
 
   try {
     const c = document.createElement('canvas');
-    c.width = 1920; c.height = 1080;
-    drawEndingCard(c.getContext('2d'), 1920, 1080, 1.0);
+    const outW = state.ratio === '9:16' ? 1080 : 1920;
+    const outH = state.ratio === '9:16' ? 1920 : 1080;
+    c.width = outW; c.height = outH;
+    drawEndingCard(c.getContext('2d'), outW, outH, 1.0);
     const pngBlob = await new Promise(res => c.toBlob(res, 'image/png'));
     const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
 
@@ -427,12 +442,12 @@ exportVideoBtn.addEventListener('click', async () => {
       'body.ts'
     ]);
 
-    setStatus(66, '내 성당·이름 엔딩(6.2초)을 부드럽게 합성하는 중...');
+    setStatus(66, '내 성당·이름 엔딩(6.8초 · 여유 블랙 호흡 포함)을 합성하는 중...');
     await ff.exec([
       '-loop', '1', '-framerate', '30', '-i', 'ending.png',
       '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000',
-      '-t', '6.2',
-      '-vf', 'fade=t=in:st=0.35:d=1.6,fade=t=out:st=4.95:d=1.25,format=yuv420p',
+      '-t', '6.8',
+      '-vf', 'fade=t=in:st=0.85:d=1.6,fade=t=out:st=5.55:d=1.25,format=yuv420p',
       '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '20', '-profile:v', 'main',
       '-c:a', 'aac', '-ar', '48000', '-ac', '2', '-b:a', '128k',
       '-shortest', '-f', 'mpegts',

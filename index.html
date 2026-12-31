@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <header class="hero">
@@ -28,17 +28,22 @@
       <div class="step-label">STEP 1</div>
       <h2>나눌 영상을 선택하세요</h2>
       <div class="campaign-grid" id="campaignGrid">
-        <button class="campaign-btn active" data-id="shim" data-src="videos/shim_body.mp4" data-dur="230.65" data-title="쉼편 — 고생하며 무거운 짐을 진 이들에게">
-          <span class="ep-tag">1편 · 공개</span>
-          <strong>쉼편</strong>
-          <small>마태오 11,28 · 양모 펠트</small>
+        <button class="campaign-btn active" data-id="shim" data-ratio="16:9" data-src="videos/shim_body.mp4" data-dur="230.65" data-title="쉼편 — 4분 가로 풀버전">
+          <span class="ep-tag">1편 · 풀버전 (가로)</span>
+          <strong>쉼편 4분</strong>
+          <small>16:9 · 성당 상영 · 풀버전</small>
         </button>
-        <button class="campaign-btn coming-soon" data-id="happy" data-src="videos/happy_body.mp4" data-dur="230.65" data-title="행복편 — 마음이 깨끗한 사람들" disabled>
+        <button class="campaign-btn" data-id="shim_shorts" data-ratio="9:16" data-src="videos/shim_shorts_body.mp4" data-dur="50.8" data-title="쉼편 — 50초 세로 쇼츠">
+          <span class="ep-tag">1편 · 쇼츠 (세로 · 카톡추천)</span>
+          <strong>📱 쉼편 50초</strong>
+          <small>9:16 · 27MB · 초고속 공유</small>
+        </button>
+        <button class="campaign-btn coming-soon" data-id="happy" data-ratio="16:9" data-src="videos/happy_body.mp4" data-dur="230.65" data-title="행복편 — 마음이 깨끗한 사람들" disabled>
           <span class="ep-tag">2편 · 공개 예정</span>
           <strong>행복편</strong>
           <small>마태오 5,8 · 수채화</small>
         </button>
-        <button class="campaign-btn coming-soon" data-id="hand" data-src="videos/hand_body.mp4" data-dur="243.95" data-title="손편 — 두려워하지 마라" disabled>
+        <button class="campaign-btn coming-soon" data-id="hand" data-ratio="16:9" data-src="videos/hand_body.mp4" data-dur="243.95" data-title="손편 — 두려워하지 마라" disabled>
           <span class="ep-tag">3편 · 공개 예정</span>
           <strong>손편</strong>
           <small>이사야 41,13 · 시네마</small>
@@ -162,6 +167,6 @@
   </footer>
 
   <script src="vendor/ffmpeg/ffmpeg.js"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
