@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>가톨릭 나눔영상 — 우리 성당·내 이름 넣기 스튜디오</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="가톨릭 나눔영상 — 우리 성당·내 이름 넣어 무료 만들기" />
+  <meta property="og:description" content="전국 모든 성당과 신자 누구나! 2027 새해 인사 · 우리 성당 이름 · 내 세례명을 넣어 10초 만에 1080p 고화질 영상을 무료 다운로드하세요." />
+  <meta property="og:image" content="og-thumb.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">전국 천주교 본당 · 신자 무료 나눔</div>
+    <h1>가톨릭 나눔영상</h1>
+    <p class="subtitle">별도 편집 앱 없이, <strong>우리 성당 이름</strong>이나 <strong>내 이름</strong>을 넣어<br />10초 만에 완성 영상을 다운로드하고 카톡·카페에 나눠보세요.</p>
+  </header>
+
+  <main class="container">
+    <!-- 1. 영상 선택 -->
+    <section class="card">
+      <div class="step-label">STEP 1</div>
+      <h2>나눌 영상을 선택하세요</h2>
+      <div class="campaign-grid" id="campaignGrid">
+        <button class="campaign-btn active" data-id="shim" data-src="videos/shim_body.mp4" data-dur="230.65" data-title="쉼편 — 고생하며 무거운 짐을 진 이들에게">
+          <span class="ep-tag">1편 · 공개</span>
+          <strong>쉼편</strong>
+          <small>마태오 11,28 · 양모 펠트</small>
+        </button>
+        <button class="campaign-btn coming-soon" data-id="happy" data-src="videos/happy_body.mp4" data-dur="230.65" data-title="행복편 — 마음이 깨끗한 사람들" disabled>
+          <span class="ep-tag">2편 · 공개 예정</span>
+          <strong>행복편</strong>
+          <small>마태오 5,8 · 수채화</small>
+        </button>
+        <button class="campaign-btn coming-soon" data-id="hand" data-src="videos/hand_body.mp4" data-dur="243.95" data-title="손편 — 두려워하지 마라" disabled>
+          <span class="ep-tag">3편 · 공개 예정</span>
+          <strong>손편</strong>
+          <small>이사야 41,13 · 시네마</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. 모드 & 문구 입력 -->
+    <section class="card">
+      <div class="step-label">STEP 2</div>
+      <h2>맨 마지막 5초에 들어갈 내용을 입력하세요</h2>
+
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="parish">⛪ 본당용 (성당 이름 · 로고)</button>
+        <button class="mode-tab" data-mode="personal">🙏 개인 신자 선물용 (이름 · 세례명)</button>
+      </div>
+
+      <div class="preset-row">
+        <span class="preset-label">추천 문구</span>
+        <button type="button" id="newYearPresetBtn" class="preset-chip preset-newyear">🎍 2027 새해 인사 넣기</button>
+        <button type="button" id="defaultPresetBtn" class="preset-chip">✨ 기본 문구</button>
+      </div>
+
+      <div id="parishFields" class="field-group">
+        <label>
+          <span>교구명 <small>(선택)</small></span>
+          <input type="text" id="dioceseInput" placeholder="예: 천주교 수원교구" value="천주교 수원교구" maxlength="24" />
+        </label>
+        <label>
+          <span>성당 이름 <small>(필수)</small></span>
+          <input type="text" id="parishInput" placeholder="예: 명동성당" value="우리 성당" maxlength="20" />
+        </label>
+        <label>
+          <span>성당 한 줄 인사 <small>(선택 · 새해/축일 인사 등)</small></span>
+          <input type="text" id="parishGreetingInput" placeholder="예: 2027년 새해, 주님의 평화가 가득하시길 기원합니다" value="" maxlength="38" />
+        </label>
+        <label class="file-label">
+          <span>성당 로고 이미지 <small>(선택 · PNG/JPG)</small></span>
+          <div class="file-row">
+            <input type="file" id="logoFile" accept="image/*" />
+            <button type="button" id="clearLogoBtn" class="btn-ghost" style="display:none;">로고 지우기</button>
+          </div>
+        </label>
+      </div>
+
+      <div id="personalFields" class="field-group" style="display:none;">
+        <label>
+          <span>전하고 싶은 한 줄 인사</span>
+          <input type="text" id="greetingInput" placeholder="예: 오늘도 주님의 평화가 함께하시길 기도합니다" value="오늘도 주님의 평화가 함께하시길 기도합니다" maxlength="36" />
+        </label>
+        <label>
+          <span>보내는 사람 (이름 · 세례명)</span>
+          <input type="text" id="senderInput" placeholder="예: 라파엘 드림" value="라파엘 드림" maxlength="24" />
+        </label>
+      </div>
+
+      <div class="bg-picker">
+        <span>엔딩 배경 톤</span>
+        <div class="swatches">
+          <button type="button" class="swatch active" data-bg="#000000" style="background:#000000;" title="순수 블랙"></button>
+          <button type="button" class="swatch" data-bg="#382920" style="background:#382920;" title="웜 촛불 코코아"></button>
+          <button type="button" class="swatch" data-bg="#16243E" style="background:#16243E;" title="딥 성모 네이비"></button>
+          <button type="button" class="swatch" data-bg="#1E352D" style="background:#1E352D;" title="성탄 에버그린"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 실시간 미리보기 & 다운로드 -->
+    <section class="card preview-card">
+      <div class="step-label">STEP 3</div>
+      <h2>실시간 엔딩 미리보기</h2>
+
+      <div class="stage-wrap">
+        <canvas id="previewCanvas" width="1280" height="720"></canvas>
+        <video id="previewVideo" playsinline muted crossorigin="anonymous" style="display:none;"></video>
+        <div class="preview-badge" id="previewBadge">마지막 5초 엔딩 화면</div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="playEndingBtn" class="btn-secondary">▶ 엔딩 10초 미리보기</button>
+        <button type="button" id="downloadCardBtn" class="btn-secondary">🖼 엔딩 카드 이미지 저장</button>
+      </div>
+
+      <button type="button" id="exportVideoBtn" class="btn-primary">
+        ✨ 내 이름이 들어간 완성 영상 만들기 (MP4 다운로드)
+      </button>
+
+      <div id="progressBox" class="progress-box" style="display:none;">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <p id="progressText">준비 중...</p>
+      </div>
+
+      <p class="license-note">
+        🙏 본 영상은 <strong>전국 천주교(가톨릭) 본당·단체·신자</strong> 누구나 비상업적 복음화·사목 목적으로 무료 다운로드 및 공유하실 수 있습니다. (별도 허락 불필요)
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    가톨릭 나눔영상 · 전국 모든 성당이 함께 나누는 월간 복음화 캠페인
+  </footer>
+
+  <script src="vendor/ffmpeg/ffmpeg.js"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
