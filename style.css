@@ -383,3 +383,22 @@ input[type="file"] { font-size: 13px; color: var(--muted); }
   cursor: not-allowed;
   background: #f5f2ed;
 }
+
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #dfd6c8;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  line-height: 1.45;
+  resize: vertical;
+  background: #fffdf9;
+  color: #2c241d;
+  box-sizing: border-box;
+}
+textarea:focus {
+  outline: none;
+  border-color: #8b6b4a;
+  background: #ffffff;
+}

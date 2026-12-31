@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <header class="hero">
@@ -91,8 +91,8 @@
           </datalist>
         </label>
         <label>
-          <span>성당 한 줄 인사 <small>(선택 · 새해/축일 인사 등)</small></span>
-          <input type="text" id="parishGreetingInput" placeholder="예: 주님의 은총과 평화가 가득하시길 기원합니다" value="" maxlength="38" />
+          <span>성당 한 줄 인사 <small>(선택 · 엔터로 줄바꿈 가능)</small></span>
+          <textarea id="parishGreetingInput" rows="2" placeholder="예: 주님의 은총과 평화가 가득하시길 기원합니다" maxlength="60"></textarea>
         </label>
         <label class="file-label">
           <span>성당 로고 이미지 <small>(선택 · PNG/JPG)</small></span>
@@ -105,8 +105,9 @@
 
       <div id="personalFields" class="field-group" style="display:none;">
         <label>
-          <span>전하고 싶은 한 줄 인사 <small>(새해 · 영명축일 · 감사 인사 등)</small></span>
-          <input type="text" id="greetingInput" placeholder="예: 오늘도 주님의 평화가 함께하시길 기도합니다" value="오늘도 주님의 평화가 함께하시길 기도합니다" maxlength="38" />
+          <span>전하고 싶은 인사 <small>(새해 · 영명축일 · 감사 · 엔터로 줄바꿈 가능)</small></span>
+          <textarea id="greetingInput" rows="2" placeholder="예: 오늘도 주님의 평화가 함께하시길 기도합니다" maxlength="60">오늘도 주님의 평화가
+함께하시길 기도합니다</textarea>
         </label>
         <label>
           <span>보내는 사람 (이름 · 세례명)</span>
@@ -161,6 +162,6 @@
   </footer>
 
   <script src="vendor/ffmpeg/ffmpeg.js"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

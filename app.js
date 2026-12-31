@@ -33,6 +33,14 @@ const progressBox = document.getElementById('progressBox');
 const progressFill = document.getElementById('progressFill');
 const progressText = document.getElementById('progressText');
 
+function drawMultiLine(targetCtx, text, cx, startY, lineH) {
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  lines.forEach((line, idx) => {
+    targetCtx.fillText(line, cx, startY + idx * lineH);
+  });
+  return lines.length;
+}
+
 function drawEndingCard(targetCtx, W, H, alpha = 1.0) {
   targetCtx.save();
   targetCtx.fillStyle = state.bgColor;
@@ -54,58 +62,60 @@ function drawEndingCard(targetCtx, W, H, alpha = 1.0) {
 
   if (state.mode === 'parish') {
     const diocese = dioceseInput.value.trim();
-    const parish = parishInput.value.trim() || '우리 성당';
+    const parish = parishInput.value.trim() || '○○성당';
     const pGreet = parishGreetingInput ? parishGreetingInput.value.trim() : '';
+    const greetLines = pGreet ? pGreet.split('\n').filter(l => l.trim()).length : 0;
 
     if (state.logoImg) {
-      const maxH = 104 * scale;
-      const maxW = 350 * scale;
+      const maxH = 100 * scale;
+      const maxW = 340 * scale;
       const r = Math.min(maxW / state.logoImg.width, maxH / state.logoImg.height);
       const dw = state.logoImg.width * r;
       const dh = state.logoImg.height * r;
-      targetCtx.drawImage(state.logoImg, (W - dw) / 2, H * (pGreet ? 0.31 : 0.36) - dh / 2, dw, dh);
+      targetCtx.drawImage(state.logoImg, (W - dw) / 2, H * (pGreet ? 0.25 : 0.36) - dh / 2, dw, dh);
 
       if (diocese) {
         targetCtx.fillStyle = '#fceac2';
-        targetCtx.font = `700 ${Math.round(24 * scale)}px "Nanum Myeongjo", serif`;
-        targetCtx.fillText(diocese, W / 2, H * (pGreet ? 0.51 : 0.58));
+        targetCtx.font = `700 ${Math.round(25 * scale)}px "Nanum Myeongjo", serif`;
+        targetCtx.fillText(diocese, W / 2, H * (pGreet ? 0.44 : 0.58));
       }
       targetCtx.fillStyle = '#ffffff';
-      targetCtx.font = `800 ${Math.round(48 * scale)}px "Nanum Myeongjo", serif`;
-      targetCtx.fillText(parish, W / 2, H * (pGreet ? (diocese ? 0.585 : 0.54) : (diocese ? 0.655 : 0.60)));
+      targetCtx.font = `800 ${Math.round(50 * scale)}px "Nanum Myeongjo", serif`;
+      targetCtx.fillText(parish, W / 2, H * (pGreet ? (diocese ? 0.525 : 0.475) : (diocese ? 0.655 : 0.60)));
 
       if (pGreet) {
-        targetCtx.fillStyle = 'rgba(255, 255, 255, 0.90)';
-        targetCtx.font = `700 ${Math.round(24 * scale)}px "Nanum Myeongjo", serif`;
-        targetCtx.fillText(pGreet, W / 2, H * 0.695);
+        targetCtx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        targetCtx.font = `700 ${Math.round(32 * scale)}px "Nanum Myeongjo", serif`;
+        drawMultiLine(targetCtx, pGreet, W / 2, H * (greetLines > 1 ? 0.66 : 0.69), 46 * scale);
       }
     } else {
       if (diocese) {
         targetCtx.fillStyle = '#fceac2';
-        targetCtx.font = `700 ${Math.round(26 * scale)}px "Nanum Myeongjo", serif`;
-        targetCtx.fillText(diocese, W / 2, H * (pGreet ? 0.42 : 0.47));
+        targetCtx.font = `700 ${Math.round(28 * scale)}px "Nanum Myeongjo", serif`;
+        targetCtx.fillText(diocese, W / 2, H * (pGreet ? 0.33 : 0.47));
       }
       targetCtx.fillStyle = '#ffffff';
-      targetCtx.font = `800 ${Math.round(58 * scale)}px "Nanum Myeongjo", serif`;
-      targetCtx.fillText(parish, W / 2, H * (pGreet ? (diocese ? 0.50 : 0.46) : (diocese ? 0.545 : 0.50)));
+      targetCtx.font = `800 ${Math.round(62 * scale)}px "Nanum Myeongjo", serif`;
+      targetCtx.fillText(parish, W / 2, H * (pGreet ? (diocese ? 0.425 : 0.38) : (diocese ? 0.545 : 0.50)));
 
       if (pGreet) {
-        targetCtx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-        targetCtx.font = `700 ${Math.round(26 * scale)}px "Nanum Myeongjo", serif`;
-        targetCtx.fillText(pGreet, W / 2, H * 0.625);
+        targetCtx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+        targetCtx.font = `700 ${Math.round(35 * scale)}px "Nanum Myeongjo", serif`;
+        drawMultiLine(targetCtx, pGreet, W / 2, H * (greetLines > 1 ? 0.585 : 0.61), 52 * scale);
       }
     }
   } else {
-    const greeting = greetingInput.value.trim() || '오늘도 주님의 평화가 함께하시길 기도합니다';
+    const greeting = greetingInput.value.trim() || '오늘도 주님의 평화가\n함께하시길 기도합니다';
     const sender = senderInput.value.trim() || '라파엘 드림';
+    const gLines = greeting.split('\n').filter(l => l.trim()).length;
 
     targetCtx.fillStyle = '#ffffff';
-    targetCtx.font = `700 ${Math.round(38 * scale)}px "Nanum Myeongjo", serif`;
-    targetCtx.fillText(greeting, W / 2, H * 0.45);
+    targetCtx.font = `700 ${Math.round(40 * scale)}px "Nanum Myeongjo", serif`;
+    drawMultiLine(targetCtx, greeting, W / 2, H * (gLines > 1 ? 0.38 : 0.42), 58 * scale);
 
     targetCtx.fillStyle = '#fceac2';
-    targetCtx.font = `800 ${Math.round(34 * scale)}px "Nanum Myeongjo", serif`;
-    targetCtx.fillText(sender, W / 2, H * 0.57);
+    targetCtx.font = `800 ${Math.round(52 * scale)}px "Nanum Myeongjo", serif`;
+    targetCtx.fillText(sender, W / 2, H * (gLines > 1 ? 0.625 : 0.585));
   }
 
   // Subtle Catholic provenance watermark at bottom
@@ -207,9 +217,9 @@ parishInput.addEventListener('input', () => {
 if (newYearPresetBtn) {
   newYearPresetBtn.addEventListener('click', () => {
     if (state.mode === 'parish') {
-      parishGreetingInput.value = '2027년 새해, 주님의 은총과 평화가 가득하시길 기원합니다';
+      parishGreetingInput.value = '2027년 새해\n주님의 은총과 평화가 가득하시길 기원합니다';
     } else {
-      greetingInput.value = '2027년 새해에도 주님의 평화가 늘 함께하시길 기도합니다';
+      greetingInput.value = '2027년 새해에도\n주님의 평화가 늘 함께하시길 기도합니다';
     }
     renderPreview();
   });
@@ -218,9 +228,9 @@ if (newYearPresetBtn) {
 if (feastPresetBtn) {
   feastPresetBtn.addEventListener('click', () => {
     if (state.mode === 'parish') {
-      parishGreetingInput.value = '영명축일을 진심으로 축하드립니다 · 주님의 은총 가득하시길';
+      parishGreetingInput.value = '영명축일을 진심으로 축하드립니다\n주님의 은총 가득하시길';
     } else {
-      greetingInput.value = '영명축일을 진심으로 축하합니다! 주님의 은총이 늘 함께하시길';
+      greetingInput.value = '영명축일을 진심으로 축하합니다\n주님의 은총이 가득하길';
     }
     renderPreview();
   });
@@ -231,7 +241,7 @@ if (defaultPresetBtn) {
     if (state.mode === 'parish') {
       parishGreetingInput.value = '';
     } else {
-      greetingInput.value = '오늘도 주님의 평화가 함께하시길 기도합니다';
+      greetingInput.value = '오늘도 주님의 평화가\n함께하시길 기도합니다';
     }
     renderPreview();
   });
