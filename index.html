@@ -8,7 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://catholicnanum.github.io/" />
   <meta property="og:title" content="가톨릭 나눔영상 — 전국 성당·신자 이름 넣어 무료 만들기" />
-  <meta property="og:description" content="전국 모든 성당과 신자 누구나! 2027 새해 인사 · 전국 성당 이름 · 내 세례명을 넣어 10초 만에 1080p 고화질 영상을 무료 다운로드하세요." />
+  <meta property="og:description" content="전국 모든 성당과 신자 누구나! 우리 성당 이름 · 내 세례명 · 새해/축일 인사를 넣어 10초 만에 1080p 고화질 영상을 무료 다운로드하세요." />
   <meta property="og:image" content="https://catholicnanum.github.io/og-thumb.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,7 +58,7 @@
 
       <div class="preset-row">
         <span class="preset-label">추천 문구</span>
-        <button type="button" id="newYearPresetBtn" class="preset-chip preset-newyear">🎍 2027 새해 인사</button>
+        <button type="button" id="newYearPresetBtn" class="preset-chip preset-newyear">🎍 새해 인사</button>
         <button type="button" id="feastPresetBtn" class="preset-chip">✝️ 영명축일 축하</button>
         <button type="button" id="defaultPresetBtn" class="preset-chip">✨ 기본 문구</button>
       </div>
@@ -92,7 +92,7 @@
         </label>
         <label>
           <span>성당 한 줄 인사 <small>(선택 · 새해/축일 인사 등)</small></span>
-          <input type="text" id="parishGreetingInput" placeholder="예: 2027년 새해, 주님의 평화가 가득하시길 기원합니다" value="" maxlength="38" />
+          <input type="text" id="parishGreetingInput" placeholder="예: 주님의 은총과 평화가 가득하시길 기원합니다" value="" maxlength="38" />
         </label>
         <label class="file-label">
           <span>성당 로고 이미지 <small>(선택 · PNG/JPG)</small></span>
@@ -106,7 +106,7 @@
       <div id="personalFields" class="field-group" style="display:none;">
         <label>
           <span>전하고 싶은 한 줄 인사 <small>(새해 · 영명축일 · 감사 인사 등)</small></span>
-          <input type="text" id="greetingInput" placeholder="예: 2027년 새해에도 주님의 평화가 함께하시길 기도합니다" value="오늘도 주님의 평화가 함께하시길 기도합니다" maxlength="38" />
+          <input type="text" id="greetingInput" placeholder="예: 오늘도 주님의 평화가 함께하시길 기도합니다" value="오늘도 주님의 평화가 함께하시길 기도합니다" maxlength="38" />
         </label>
         <label>
           <span>보내는 사람 (이름 · 세례명)</span>
@@ -161,6 +161,6 @@
   </footer>
 
   <script src="vendor/ffmpeg/ffmpeg.js"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
