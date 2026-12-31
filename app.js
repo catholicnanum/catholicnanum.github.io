@@ -316,48 +316,76 @@ playEndingBtn.addEventListener('click', async () => {
     stopPreviewPlayback();
     return;
   }
-  previewVideo.src = state.videoSrc;
-  previewVideo.muted = false;
-  await new Promise((res, rej) => {
-    previewVideo.onloadedmetadata = res;
-    previewVideo.onerror = rej;
-  });
-  const dur = previewVideo.duration;
-  const startT = Math.max(0, dur - 5.5);
-  await new Promise((res) => {
-    const onSeeked = () => { previewVideo.removeEventListener('seeked', onSeeked); res(); };
-    previewVideo.addEventListener('seeked', onSeeked);
-    previewVideo.currentTime = startT;
-  });
-  state.isPreviewing = true;
-  playEndingBtn.textContent = '⏹ 미리보기 정지';
-  previewBadge.textContent = '실제 영상 + 내 엔딩 재생 중';
-  await previewVideo.play();
-
-  let endingPhaseStart = null;
-  function tick() {
-    if (!state.isPreviewing) return;
-    if (!previewVideo.ended) {
-      ctx.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
-      rafId = requestAnimationFrame(tick);
-    } else {
-      if (!endingPhaseStart) endingPhaseStart = performance.now();
-      const elapsed = (performance.now() - endingPhaseStart) / 1000;
-      if (elapsed >= 6.8) {
-        stopPreviewPlayback();
-        return;
-      }
-      let a = 0;
-      if (elapsed < 0.85) a = 0;
-      else if (elapsed < 2.45) a = (elapsed - 0.85) / 1.6;
-      else if (elapsed < 5.55) a = 1.0;
-      else a = Math.max(0, 1.0 - (elapsed - 5.55) / 1.25);
-      const smoothA = a * a * (3 - 2 * a);
-      drawEndingCard(ctx, canvas.width, canvas.height, smoothA);
-      rafId = requestAnimationFrame(tick);
+  playEndingBtn.textContent = '⏳ 미리보기 불러오는 중...';
+  try {
+    const absTarget = new URL(state.videoSrc, window.location.href).href;
+    if (previewVideo.src !== absTarget) {
+      previewVideo.src = state.videoSrc;
+      previewVideo.load();
     }
+    if (previewVideo.readyState < 1) {
+      await new Promise((res, rej) => {
+        const onMeta = () => { cleanup(); res(); };
+        const onErr = (e) => { cleanup(); rej(e); };
+        const cleanup = () => {
+          previewVideo.removeEventListener('loadedmetadata', onMeta);
+          previewVideo.removeEventListener('error', onErr);
+        };
+        previewVideo.addEventListener('loadedmetadata', onMeta);
+        previewVideo.addEventListener('error', onErr);
+      });
+    }
+    const dur = previewVideo.duration;
+    const startT = Math.max(0, dur - 5.5);
+    await new Promise((res) => {
+      const onSeeked = () => { previewVideo.removeEventListener('seeked', onSeeked); res(); };
+      previewVideo.addEventListener('seeked', onSeeked);
+      previewVideo.currentTime = startT;
+      setTimeout(res, 1500);
+    });
+
+    previewVideo.muted = false;
+    try {
+      await previewVideo.play();
+    } catch {
+      // Strict mobile in-app browsers (e.g. KakaoTalk) may require muted playback after async seek
+      previewVideo.muted = true;
+      await previewVideo.play();
+    }
+
+    state.isPreviewing = true;
+    playEndingBtn.textContent = '⏹ 미리보기 정지';
+    previewBadge.textContent = '실제 영상 + 내 엔딩 재생 중';
+
+    let endingPhaseStart = null;
+    function tick() {
+      if (!state.isPreviewing) return;
+      if (!previewVideo.ended) {
+        ctx.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
+        rafId = requestAnimationFrame(tick);
+      } else {
+        if (!endingPhaseStart) endingPhaseStart = performance.now();
+        const elapsed = (performance.now() - endingPhaseStart) / 1000;
+        if (elapsed >= 6.8) {
+          stopPreviewPlayback();
+          return;
+        }
+        let a = 0;
+        if (elapsed < 0.85) a = 0;
+        else if (elapsed < 2.45) a = (elapsed - 0.85) / 1.6;
+        else if (elapsed < 5.55) a = 1.0;
+        else a = Math.max(0, 1.0 - (elapsed - 5.55) / 1.25);
+        const smoothA = a * a * (3 - 2 * a);
+        drawEndingCard(ctx, canvas.width, canvas.height, smoothA);
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+    tick();
+  } catch (err) {
+    console.error(err);
+    stopPreviewPlayback();
+    alert('미리보기 로드 중 일시적인 오류가 발생했습니다. 다시 한 번 눌러주세요.');
   }
-  tick();
 });
 
 // Download crisp ending card PNG (1920x1080 or 1080x1920 matching selected video!)
