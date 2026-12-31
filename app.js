@@ -207,9 +207,9 @@ parishInput.addEventListener('input', () => {
 if (newYearPresetBtn) {
   newYearPresetBtn.addEventListener('click', () => {
     if (state.mode === 'parish') {
-      parishGreetingInput.value = '새해에도 주님의 은총과 평화가 가득하시길 기원합니다';
+      parishGreetingInput.value = '2027년 새해, 주님의 은총과 평화가 가득하시길 기원합니다';
     } else {
-      greetingInput.value = '새해에도 주님의 평화가 늘 함께하시길 기도합니다';
+      greetingInput.value = '2027년 새해에도 주님의 평화가 늘 함께하시길 기도합니다';
     }
     renderPreview();
   });
