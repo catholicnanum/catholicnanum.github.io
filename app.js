@@ -1,6 +1,12 @@
 // 가톨릭 나눔영상 스튜디오 v14 — 1·2번 명확 분리 + 3초 카톡 선물 링크 + 무손실 MP4 상영용
 const VIDEO_BASE_URL = window.VIDEO_BASE_URL || 'videos';
 
+function trackEvent(name, params = {}) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', name, params);
+  }
+}
+
 const state = {
   campaignId: 'shim',
   ratio: '16:9',
@@ -219,6 +225,11 @@ shareLinkBtn.addEventListener('click', async () => {
   }
 
   const copied = sharedNatively ? true : await copyTextSafe(lastGiftUrl);
+  trackEvent('share_gift_link', {
+    ep: state.campaignId,
+    mode: state.mode,
+    method: sharedNatively ? 'native_share' : 'copy_link'
+  });
   shareResultBox.style.display = 'block';
   openGiftLinkBtn.href = lastGiftUrl;
   shareResultMsg.textContent = sharedNatively
@@ -483,6 +494,7 @@ downloadCardBtn.addEventListener('click', () => {
   a.download = `가톨릭나눔영상_${state.campaignId}_${label}_엔딩카드.png`;
   a.href = c.toDataURL('image/png');
   a.click();
+  trackEvent('save_ending_card', { ep: state.campaignId, mode: state.mode });
 });
 
 // Lossless MP4 export (ffmpeg.wasm MPEG-TS concat)
@@ -578,6 +590,7 @@ exportVideoBtn.addEventListener('click', async () => {
     }
 
     setStatus(100, '✅ 성당 상영용 1080p MP4 저장 완료!');
+    trackEvent('save_mp4_video', { ep: state.campaignId, mode: state.mode });
   } catch (err) {
     console.error(err);
     setStatus(0, '⚠️ 오류: ' + err.message);

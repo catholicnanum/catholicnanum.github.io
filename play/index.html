@@ -12,6 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B47TT6ZB4C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B47TT6ZB4C');
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -285,13 +293,19 @@
       video.play();
     });
 
+    let trackedPlay = false;
     video.addEventListener('play', () => {
       playOverlay.style.display = 'none';
       canvas.classList.remove('show');
       replayBtn.style.display = 'none';
+      if (!trackedPlay && typeof gtag === 'function') {
+        trackedPlay = true;
+        gtag('event', 'play_gift_video', { ep, mode });
+      }
     });
 
     video.addEventListener('ended', () => {
+      if (typeof gtag === 'function') gtag('event', 'gift_video_completed', { ep, mode });
       drawEnding();
       setTimeout(() => {
         canvas.classList.add('show');
