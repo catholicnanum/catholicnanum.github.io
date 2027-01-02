@@ -8,9 +8,9 @@ function trackEvent(name, params = {}) {
 }
 
 const state = {
-  campaignId: 'shim',
+  campaignId: 'shim_1min',
   ratio: '16:9',
-  videoSrc: `${VIDEO_BASE_URL}/shim_body.mp4`,
+  videoSrc: `${VIDEO_BASE_URL}/shim_1min_body.mp4`,
   mode: 'personal', // DEFAULT: 1번 개인 보내기 (내 세례명)
   bgColor: '#000000',
   logoImg: null,

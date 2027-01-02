@@ -224,11 +224,12 @@
     }
 
     const epMap = {
+      shim_1min: '../videos/shim_1min_body.mp4',
       shim: '../videos/shim_body.mp4',
       shim_shorts: '../videos/shim_shorts_body.mp4',
       happy: '../videos/happy_body.mp4'
     };
-    video.src = epMap[ep] || epMap.shim;
+    video.src = epMap[ep] || epMap.shim_1min;
 
     if (isKorean) {
       document.getElementById('giftPill').textContent = mode === 'parish' ? '⛪ 성당에서 보낸 나눔영상' : '🙏 소중한 분이 보낸 나눔영상';
