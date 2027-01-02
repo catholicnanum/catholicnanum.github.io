@@ -36,20 +36,20 @@
       <div class="step-label">STEP 1</div>
       <h2>나눌 영상을 선택하세요</h2>
       <div class="campaign-grid" id="campaignGrid">
-        <button class="campaign-btn active" data-id="shim_1min" data-ratio="16:9" data-src="videos/shim_1min_body.mp4" data-dur="50.8" data-title="쉼편 — 50초 가로 (카톡 추천)">
-          <span class="ep-tag">1편 · 50초 가로 (카톡 추천)</span>
-          <strong>⚡ 쉼편 50초</strong>
-          <small>16:9 · 15MB · 부담 없는 핵심본</small>
+        <button class="campaign-btn active" data-id="shim_shorts" data-ratio="9:16" data-src="videos/shim_shorts_body.mp4" data-dur="50.8" data-title="쉼편 — 50초 세로 (카톡 추천)">
+          <span class="ep-tag">1편 · 50초 세로 (카톡 추천)</span>
+          <strong>📱 쉼편 50초 (세로)</strong>
+          <small>9:16 · 스마트폰 꽉 찬 화면</small>
+        </button>
+        <button class="campaign-btn" data-id="shim_1min" data-ratio="16:9" data-src="videos/shim_1min_body.mp4" data-dur="50.8" data-title="쉼편 — 50초 가로 핵심본">
+          <span class="ep-tag">1편 · 50초 가로</span>
+          <strong>⚡ 쉼편 50초 (가로)</strong>
+          <small>16:9 · 15MB · 가벼운 가로본</small>
         </button>
         <button class="campaign-btn" data-id="shim" data-ratio="16:9" data-src="videos/shim_body.mp4" data-dur="230.65" data-title="쉼편 — 4분 가로 풀버전">
           <span class="ep-tag">1편 · 4분 풀버전 (가로)</span>
           <strong>쉼편 4분</strong>
           <small>16:9 · 성당 상영 · 풀버전</small>
-        </button>
-        <button class="campaign-btn" data-id="shim_shorts" data-ratio="9:16" data-src="videos/shim_shorts_body.mp4" data-dur="50.8" data-title="쉼편 — 50초 세로 쇼츠">
-          <span class="ep-tag">1편 · 50초 세로</span>
-          <strong>📱 쉼편 세로</strong>
-          <small>9:16 · 스마트폰 세로 화면</small>
         </button>
         <button class="campaign-btn coming-soon" data-id="happy" data-ratio="16:9" data-src="videos/happy_body.mp4" data-dur="170.5" data-title="행복편 — 너희는 웃게 될 것이다" disabled>
           <span class="ep-tag">2편 · 곧 공개</span>
@@ -186,8 +186,8 @@
         </div>
       </div>
 
-      <div class="stage-wrap">
-        <canvas id="previewCanvas" width="1280" height="720"></canvas>
+      <div class="stage-wrap portrait">
+        <canvas id="previewCanvas" width="540" height="960"></canvas>
         <video id="previewVideo" playsinline muted crossorigin="anonymous" style="display:none;"></video>
         <div class="preview-badge" id="previewBadge">마지막 5초 엔딩 화면</div>
       </div>
@@ -221,6 +221,6 @@
   </footer>
 
   <script src="vendor/ffmpeg/ffmpeg.js"></script>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>
