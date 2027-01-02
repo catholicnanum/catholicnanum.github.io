@@ -1,18 +1,17 @@
-// Switch this to your Cloudflare R2 public URL when deploying (e.g. 'https://pub-xxx.r2.dev')
+// 가톨릭 나눔영상 스튜디오 v14 — 1·2번 명확 분리 + 3초 카톡 선물 링크 + 무손실 MP4 상영용
 const VIDEO_BASE_URL = window.VIDEO_BASE_URL || 'videos';
 
 const state = {
   campaignId: 'shim',
   ratio: '16:9',
   videoSrc: `${VIDEO_BASE_URL}/shim_body.mp4`,
-  mode: 'parish', // 'parish' | 'personal'
+  mode: 'personal', // DEFAULT: 1번 개인 보내기 (내 세례명)
   bgColor: '#000000',
   logoImg: null,
   isPreviewing: false
 };
 
 const stageWrap = document.querySelector('.stage-wrap');
-
 const canvas = document.getElementById('previewCanvas');
 const ctx = canvas.getContext('2d');
 const previewVideo = document.getElementById('previewVideo');
@@ -23,11 +22,14 @@ const parishInput = document.getElementById('parishInput');
 const parishGreetingInput = document.getElementById('parishGreetingInput');
 const greetingInput = document.getElementById('greetingInput');
 const senderInput = document.getElementById('senderInput');
-const newYearPresetBtn = document.getElementById('newYearPresetBtn');
-const feastPresetBtn = document.getElementById('feastPresetBtn');
-const defaultPresetBtn = document.getElementById('defaultPresetBtn');
 const logoFile = document.getElementById('logoFile');
 const clearLogoBtn = document.getElementById('clearLogoBtn');
+
+const shareLinkBtn = document.getElementById('shareLinkBtn');
+const shareResultBox = document.getElementById('shareResultBox');
+const shareResultMsg = document.getElementById('shareResultMsg');
+const openGiftLinkBtn = document.getElementById('openGiftLinkBtn');
+const nativeShareBtn = document.getElementById('nativeShareBtn');
 
 const playEndingBtn = document.getElementById('playEndingBtn');
 const downloadCardBtn = document.getElementById('downloadCardBtn');
@@ -49,7 +51,6 @@ function drawEndingCard(targetCtx, W, H, alpha = 1.0) {
   targetCtx.fillStyle = state.bgColor;
   targetCtx.fillRect(0, 0, W, H);
 
-  // Subtle hairline frame when colored background is chosen
   if (state.bgColor !== '#000000') {
     targetCtx.strokeStyle = `rgba(255, 255, 255, ${0.28 * alpha})`;
     targetCtx.lineWidth = Math.max(1, W / 1280);
@@ -82,9 +83,7 @@ function drawEndingCard(targetCtx, W, H, alpha = 1.0) {
         targetCtx.fillStyle = 'rgba(255, 255, 255, 0.96)';
         targetCtx.font = `700 ${Math.round((isPortrait ? 42 : 33) * scale)}px "Nanum Myeongjo", serif`;
         drawMultiLine(targetCtx, pGreet, W / 2, H * (isPortrait ? 0.34 : (greetLines > 1 ? 0.22 : 0.26)), (isPortrait ? 64 : 48) * scale);
-
         targetCtx.drawImage(state.logoImg, (W - dw) / 2, H * (isPortrait ? 0.50 : 0.49) - dh / 2, dw, dh);
-
         if (diocese) {
           targetCtx.fillStyle = '#fceac2';
           targetCtx.font = `700 ${Math.round((isPortrait ? 34 : 25) * scale)}px "Nanum Myeongjo", serif`;
@@ -109,7 +108,6 @@ function drawEndingCard(targetCtx, W, H, alpha = 1.0) {
         targetCtx.fillStyle = 'rgba(255, 255, 255, 0.96)';
         targetCtx.font = `700 ${Math.round((isPortrait ? 44 : 37) * scale)}px "Nanum Myeongjo", serif`;
         drawMultiLine(targetCtx, pGreet, W / 2, H * (isPortrait ? 0.38 : (greetLines > 1 ? 0.30 : 0.35)), (isPortrait ? 68 : 54) * scale);
-
         if (diocese) {
           targetCtx.fillStyle = '#fceac2';
           targetCtx.font = `700 ${Math.round((isPortrait ? 36 : 28) * scale)}px "Nanum Myeongjo", serif`;
@@ -143,7 +141,6 @@ function drawEndingCard(targetCtx, W, H, alpha = 1.0) {
     targetCtx.fillText(sender, W / 2, H * (isPortrait ? 0.575 : (gLines > 1 ? 0.625 : 0.585)), maxTextW);
   }
 
-  // Subtle Catholic provenance watermark at bottom
   targetCtx.fillStyle = 'rgba(255, 255, 255, 0.42)';
   targetCtx.font = `400 ${Math.round((isPortrait ? 24 : 16) * scale)}px "Nanum Myeongjo", serif`;
   targetCtx.fillText('가톨릭 나눔영상', W / 2, H * 0.90);
@@ -156,7 +153,105 @@ function renderPreview() {
   drawEndingCard(ctx, canvas.width, canvas.height, 1.0);
 }
 
-// Event bindings
+// Build 0.1s Personalized Gift Link (/play/?...)
+function buildGiftUrl() {
+  const base = new URL('play/', window.location.href);
+  const p = new URLSearchParams();
+  p.set('ep', state.campaignId);
+  p.set('mode', state.mode);
+  if (state.mode === 'parish') {
+    p.set('name', parishInput.value.trim() || '우리성당');
+    const d = dioceseInput.value.trim();
+    if (d && d !== '천주교 ○○교구') p.set('diocese', d);
+    const m = parishGreetingInput.value.trim();
+    if (m) p.set('msg', m);
+  } else {
+    p.set('name', senderInput.value.trim() || '라파엘 드림');
+    const m = greetingInput.value.trim();
+    if (m) p.set('msg', m);
+  }
+  if (state.bgColor !== '#000000') p.set('bg', state.bgColor);
+  base.search = p.toString();
+  return base.href;
+}
+
+async function copyTextSafe(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+let lastGiftUrl = '';
+shareLinkBtn.addEventListener('click', async () => {
+  lastGiftUrl = buildGiftUrl();
+  const senderLabel = state.mode === 'parish'
+    ? (parishInput.value.trim() || '우리성당')
+    : (senderInput.value.trim() || '라파엘 드림');
+
+  const copied = await copyTextSafe(lastGiftUrl);
+  shareResultBox.style.display = 'block';
+  openGiftLinkBtn.href = lastGiftUrl;
+  shareResultMsg.textContent = copied
+    ? `✅ [${senderLabel}] 전용 링크가 복사되었습니다! 카톡방에 바로 붙여넣기 하세요.`
+    : `✅ [${senderLabel}] 전용 링크가 준비되었습니다! 아래 버튼으로 공유해 보세요.`;
+
+  if (navigator.share) {
+    nativeShareBtn.style.display = 'inline-flex';
+  }
+});
+
+if (nativeShareBtn) {
+  nativeShareBtn.addEventListener('click', async () => {
+    const url = lastGiftUrl || buildGiftUrl();
+    const senderLabel = state.mode === 'parish'
+      ? (parishInput.value.trim() || '우리성당')
+      : (senderInput.value.trim() || '라파엘 드림');
+    try {
+      await navigator.share({
+        title: `가톨릭 나눔영상 — ${senderLabel}`,
+        text: state.mode === 'parish'
+          ? `${senderLabel}에서 따뜻한 복음 영상을 나눕니다 🙏`
+          : `${senderLabel} · 따뜻한 복음 영상을 보냅니다 🙏`,
+        url
+      });
+    } catch {}
+  });
+}
+
+// Switch mode helper (also supports ?mode=parish deep link)
+function setMode(mode) {
+  state.mode = mode === 'parish' ? 'parish' : 'personal';
+  document.querySelectorAll('.mode-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.mode === state.mode);
+  });
+  document.getElementById('parishFields').style.display = state.mode === 'parish' ? 'flex' : 'none';
+  document.getElementById('personalFields').style.display = state.mode === 'personal' ? 'flex' : 'none';
+  shareLinkBtn.textContent = state.mode === 'parish'
+    ? '💌 본당 단톡방에 바로 보내기 (링크 복사)'
+    : '💌 카톡으로 바로 보내기 (링크 복사)';
+  shareResultBox.style.display = 'none';
+  renderPreview();
+}
+
+document.querySelectorAll('.mode-tab').forEach(tab => {
+  tab.addEventListener('click', () => setMode(tab.dataset.mode));
+});
+
+// Episode buttons
 document.querySelectorAll('.campaign-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     if (btn.disabled) return;
@@ -172,18 +267,8 @@ document.querySelectorAll('.campaign-btn').forEach(btn => {
       canvas.width = 1280; canvas.height = 720;
       if (stageWrap) stageWrap.classList.remove('portrait');
     }
+    shareResultBox.style.display = 'none';
     stopPreviewPlayback();
-    renderPreview();
-  });
-});
-
-document.querySelectorAll('.mode-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    state.mode = tab.dataset.mode;
-    document.getElementById('parishFields').style.display = state.mode === 'parish' ? 'flex' : 'none';
-    document.getElementById('personalFields').style.display = state.mode === 'personal' ? 'flex' : 'none';
     renderPreview();
   });
 });
@@ -238,8 +323,6 @@ parishInput.addEventListener('input', () => {
   if (matched) {
     dioceseInput.value = matched;
     userManuallyEditedDiocese = false;
-  } else if (!userManuallyEditedDiocese && dioceseInput.value === '천주교 ○○교구') {
-    // keep neutral placeholder until matched or edited
   }
   renderPreview();
 });
@@ -248,38 +331,23 @@ parishInput.addEventListener('input', () => {
   if (el) el.addEventListener('input', renderPreview);
 });
 
-if (newYearPresetBtn) {
-  newYearPresetBtn.addEventListener('click', () => {
-    if (state.mode === 'parish') {
-      parishGreetingInput.value = '2027년 새해\n주님의 은총과 평화가 가득하시길 기원합니다';
+// Preset chips (both personal and parish)
+document.querySelectorAll('.preset-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const p = chip.dataset.preset;
+    if (p === 'newyear') {
+      if (state.mode === 'parish') parishGreetingInput.value = '2027년 새해\n주님의 은총과 평화가 가득하시길 기원합니다';
+      else greetingInput.value = '2027년 새해에도\n주님의 평화가 늘 함께하시길 기도합니다';
+    } else if (p === 'feast') {
+      if (state.mode === 'parish') parishGreetingInput.value = '영명축일을 진심으로 축하드립니다\n주님의 은총 가득하시길';
+      else greetingInput.value = '영명축일을 진심으로 축하합니다\n주님의 은총이 가득하길';
     } else {
-      greetingInput.value = '2027년 새해에도\n주님의 평화가 늘 함께하시길 기도합니다';
+      if (state.mode === 'parish') parishGreetingInput.value = '';
+      else greetingInput.value = '오늘도 주님의 평화가\n함께하시길 기도합니다';
     }
     renderPreview();
   });
-}
-
-if (feastPresetBtn) {
-  feastPresetBtn.addEventListener('click', () => {
-    if (state.mode === 'parish') {
-      parishGreetingInput.value = '영명축일을 진심으로 축하드립니다\n주님의 은총 가득하시길';
-    } else {
-      greetingInput.value = '영명축일을 진심으로 축하합니다\n주님의 은총이 가득하길';
-    }
-    renderPreview();
-  });
-}
-
-if (defaultPresetBtn) {
-  defaultPresetBtn.addEventListener('click', () => {
-    if (state.mode === 'parish') {
-      parishGreetingInput.value = '';
-    } else {
-      greetingInput.value = '오늘도 주님의 평화가\n함께하시길 기도합니다';
-    }
-    renderPreview();
-  });
-}
+});
 
 logoFile.addEventListener('change', (e) => {
   const file = e.target.files[0];
@@ -300,7 +368,7 @@ clearLogoBtn.addEventListener('click', () => {
   renderPreview();
 });
 
-// Live 10-second ending preview with real audio!
+// Live 10-second ending preview
 let rafId = null;
 function stopPreviewPlayback() {
   state.isPreviewing = false;
@@ -345,10 +413,7 @@ playEndingBtn.addEventListener('click', async () => {
     });
 
     previewVideo.muted = false;
-    try {
-      await previewVideo.play();
-    } catch {
-      // Strict mobile in-app browsers (e.g. KakaoTalk) may require muted playback after async seek
+    try { await previewVideo.play(); } catch {
       previewVideo.muted = true;
       await previewVideo.play();
     }
@@ -388,7 +453,7 @@ playEndingBtn.addEventListener('click', async () => {
   }
 });
 
-// Download crisp ending card PNG (1920x1080 or 1080x1920 matching selected video!)
+// Save ending card PNG
 downloadCardBtn.addEventListener('click', () => {
   const c = document.createElement('canvas');
   const outW = state.ratio === '9:16' ? 1080 : 1920;
@@ -402,9 +467,8 @@ downloadCardBtn.addEventListener('click', () => {
   a.click();
 });
 
-// 100% Client-side MP4 export (runs directly inside iPhone/Android/PC browser via ffmpeg.wasm — ZERO server needed!)
+// Lossless MP4 export (ffmpeg.wasm MPEG-TS concat)
 let ffmpegInstance = null;
-
 async function toBlobURL(url, mimeType) {
   const res = await fetch(url);
   if (!res.ok) throw new Error('리소스 로드 실패: ' + url);
@@ -415,9 +479,9 @@ async function toBlobURL(url, mimeType) {
 async function getFFmpeg(onStatus) {
   if (ffmpegInstance) return ffmpegInstance;
   if (!window.FFmpegWASM || !window.FFmpegWASM.FFmpeg) {
-    throw new Error('FFmpeg 브라우저 엔진이 로드되지 않았습니다.');
+    throw new Error('영상 엔진이 로드되지 않았습니다.');
   }
-  onStatus(18, '스마트폰 영상 엔진을 준비하는 중... (최초 1회 약 5초)');
+  onStatus(18, '영상 합성 엔진을 준비하는 중... (최초 1회 약 5초)');
   const { FFmpeg } = window.FFmpegWASM;
   const ff = new FFmpeg();
   const coreBase = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
@@ -437,7 +501,7 @@ exportVideoBtn.addEventListener('click', async () => {
     progressFill.style.width = `${pct}%`;
     progressText.textContent = msg;
   };
-  setStatus(8, '내 엔딩 카드를 그리는 중...');
+  setStatus(8, '엔딩 카드를 준비하는 중...');
 
   try {
     const c = document.createElement('canvas');
@@ -464,13 +528,9 @@ exportVideoBtn.addEventListener('click', async () => {
     await ff.writeFile('ending.png', pngBytes);
 
     setStatus(52, '본편 스트림을 무손실 정렬하는 중...');
-    await ff.exec([
-      '-i', 'body.mp4',
-      '-c', 'copy', '-bsf:v', 'h264_mp4toannexb', '-f', 'mpegts',
-      'body.ts'
-    ]);
+    await ff.exec(['-i', 'body.mp4', '-c', 'copy', '-bsf:v', 'h264_mp4toannexb', '-f', 'mpegts', 'body.ts']);
 
-    setStatus(66, '내 성당·이름 엔딩(6.8초 · 여유 블랙 호흡 포함)을 합성하는 중...');
+    setStatus(66, '성당·이름 엔딩(6.8초)을 합성하는 중...');
     await ff.exec([
       '-loop', '1', '-framerate', '30', '-i', 'ending.png',
       '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000',
@@ -483,13 +543,9 @@ exportVideoBtn.addEventListener('click', async () => {
     ]);
 
     setStatus(84, '본편과 엔딩을 무손실로 이어 붙이는 중...');
-    await ff.exec([
-      '-i', 'concat:body.ts|ending.ts',
-      '-c', 'copy', '-bsf:a', 'aac_adtstoasc', '-movflags', '+faststart',
-      'output.mp4'
-    ]);
+    await ff.exec(['-i', 'concat:body.ts|ending.ts', '-c', 'copy', '-bsf:a', 'aac_adtstoasc', '-movflags', '+faststart', 'output.mp4']);
 
-    setStatus(95, '다운로드 파일 준비 중...');
+    setStatus(95, '완성 영상 파일을 저장하는 중...');
     const outData = await ff.readFile('output.mp4');
     const outBlob = new Blob([outData.buffer], { type: 'video/mp4' });
     const url = URL.createObjectURL(outBlob);
@@ -503,7 +559,7 @@ exportVideoBtn.addEventListener('click', async () => {
       try { await ff.deleteFile(f); } catch {}
     }
 
-    setStatus(100, '✅ 완성 MP4 다운로드 완료! 카톡·성당 카페에 바로 공유해 보세요.');
+    setStatus(100, '✅ 성당 상영용 1080p MP4 저장 완료!');
   } catch (err) {
     console.error(err);
     setStatus(0, '⚠️ 오류: ' + err.message);
@@ -512,6 +568,8 @@ exportVideoBtn.addEventListener('click', async () => {
   }
 });
 
-// Wait for Nanum Myeongjo font before initial draw
+// Initialize mode from URL query (?mode=parish) or default to personal (1번)
+const initParams = new URLSearchParams(window.location.search);
+setMode(initParams.get('mode') === 'parish' ? 'parish' : 'personal');
 document.fonts.ready.then(renderPreview);
 setTimeout(renderPreview, 600);

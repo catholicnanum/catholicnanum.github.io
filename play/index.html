@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>가톨릭 나눔영상 — 소중한 분이 보낸 복음 영상</title>
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="가톨릭 나눔영상 — 따뜻한 복음 영상이 도착했습니다" />
+  <meta property="og:description" content="링크를 눌러 바로 감상하세요. 영상 끝에 보내신 분의 이름이 함께 담겨 있습니다." />
+  <meta property="og:image" content="https://catholicnanum.github.io/og-thumb.jpg?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #14100d;
+      color: #f6efe6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 40px;
+    }
+    .gift-header {
+      text-align: center;
+      margin-bottom: 16px;
+      max-width: 720px;
+    }
+    .gift-pill {
+      display: inline-block;
+      background: rgba(252, 234, 194, 0.14);
+      color: #fceac2;
+      border: 1px solid rgba(252, 234, 194, 0.32);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .gift-title {
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: clamp(20px, 5vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+    .player-shell {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+    }
+    .player-shell.portrait {
+      aspect-ratio: 9 / 16;
+      max-width: 390px;
+    }
+    video, #endingCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #endingCanvas {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+    #endingCanvas.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      z-index: 4;
+    }
+    .play-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(254, 229, 0, 0.95);
+      color: #1f160f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      padding-left: 5px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+    .play-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+    .replay-btn {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      z-index: 6;
+      background: rgba(20, 16, 13, 0.78);
+      color: #fceac2;
+      border: 1px solid rgba(252, 234, 194, 0.45);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      font-family: inherit;
+    }
+    .cta-card {
+      margin-top: 22px;
+      width: 100%;
+      max-width: 540px;
+      background: #211a15;
+      border: 1px solid rgba(252, 234, 194, 0.22);
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: center;
+    }
+    .cta-card p {
+      font-size: 14.5px;
+      color: #e6dacb;
+      margin-bottom: 14px;
+    }
+    .cta-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-send {
+      display: block;
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 16px;
+      background: #FEE500;
+      color: #1f160f;
+    }
+    .btn-parish {
+      display: block;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fceac2;
+      border: 1px solid rgba(252, 234, 194, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <header class="gift-header">
+    <div class="gift-pill" id="giftPill">가톨릭 나눔영상</div>
+    <h1 class="gift-title" id="giftTitle">따뜻한 복음 영상이 도착했습니다</h1>
+  </header>
+
+  <div class="player-shell" id="playerShell">
+    <video id="giftVideo" playsinline controls preload="metadata"></video>
+    <canvas id="endingCanvas" width="1280" height="720"></canvas>
+    <div class="play-overlay" id="playOverlay">
+      <div class="play-circle">▶</div>
+      <div class="play-label" id="playLabel">눌러서 영상 보기</div>
+    </div>
+    <button type="button" class="replay-btn" id="replayBtn">↻ 다시 보기</button>
+  </div>
+
+  <section class="cta-card">
+    <p id="ctaDesc">이 영상이 따뜻하셨나요? 내 세례명을 넣어 소중한 분께 바로 보내보세요.</p>
+    <div class="cta-btns">
+      <a href="../" class="btn-send" id="btnSendMine">✨ 나도 내 세례명 넣어 바로 보내기</a>
+      <a href="../?mode=parish" class="btn-parish" id="btnParish">⛪ 우리 성당 이름으로 상영 · 나누기</a>
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const ep = params.get('ep') || 'shim';
+    const mode = params.get('mode') === 'parish' ? 'parish' : 'personal';
+    const name = (params.get('name') || (mode === 'parish' ? '우리성당' : '라파엘 드림')).slice(0, 28);
+    const diocese = (params.get('diocese') || '').slice(0, 28);
+    const msg = (params.get('msg') || (mode === 'parish' ? '' : '오늘도 주님의 평화가\n함께하시길 기도합니다')).slice(0, 80);
+    const bgColor = /^#[0-9a-fA-F]{6}$/.test(params.get('bg') || '') ? params.get('bg') : '#000000';
+    const isPortrait = ep.includes('shorts');
+    const isKorean = (navigator.language || 'ko').toLowerCase().startsWith('ko');
+
+    const shell = document.getElementById('playerShell');
+    const video = document.getElementById('giftVideo');
+    const canvas = document.getElementById('endingCanvas');
+    const ctx = canvas.getContext('2d');
+    const playOverlay = document.getElementById('playOverlay');
+    const replayBtn = document.getElementById('replayBtn');
+
+    if (isPortrait) {
+      shell.classList.add('portrait');
+      canvas.width = 720;
+      canvas.height = 1280;
+    }
+
+    const epMap = {
+      shim: '../videos/shim_body.mp4',
+      shim_shorts: '../videos/shim_shorts_body.mp4',
+      happy: '../videos/happy_body.mp4'
+    };
+    video.src = epMap[ep] || epMap.shim;
+
+    if (isKorean) {
+      document.getElementById('giftPill').textContent = mode === 'parish' ? '⛪ 성당에서 보낸 나눔영상' : '🙏 소중한 분이 보낸 나눔영상';
+      document.getElementById('giftTitle').textContent = mode === 'parish'
+        ? `${diocese ? diocese + ' ' : ''}${name}`
+        : (/(드림|올림)$/.test(name) ? `${name} · 복음 나눔영상` : `${name}님이 보낸 영상`);
+    } else {
+      document.getElementById('giftPill').textContent = 'Catholic Sharing Video';
+      document.getElementById('giftTitle').textContent = `A Gospel gift from ${name}`;
+      document.getElementById('playLabel').textContent = 'Tap to Watch';
+      document.getElementById('ctaDesc').textContent = 'Share this warm Gospel video with your own name.';
+      document.getElementById('btnSendMine').textContent = '✨ Share with your own name';
+      document.getElementById('btnParish').textContent = '⛪ Use for your Parish';
+    }
+
+    function drawEnding() {
+      const W = canvas.width, H = canvas.height;
+      ctx.save();
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, W, H);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const scale = isPortrait ? (W / 1080) * 1.05 : (W / 1280);
+      const maxW = W * 0.88;
+
+      if (mode === 'parish') {
+        if (msg) {
+          ctx.fillStyle = 'rgba(255,255,255,0.96)';
+          ctx.font = `700 ${Math.round((isPortrait ? 44 : 37) * scale)}px "Nanum Myeongjo", serif`;
+          const lines = msg.split('\n').map(s => s.trim()).filter(Boolean);
+          lines.forEach((l, i) => ctx.fillText(l, W / 2, H * (isPortrait ? 0.36 : 0.32) + i * (isPortrait ? 64 : 52) * scale, maxW));
+        }
+        if (diocese) {
+          ctx.fillStyle = '#fceac2';
+          ctx.font = `700 ${Math.round((isPortrait ? 36 : 28) * scale)}px "Nanum Myeongjo", serif`;
+          ctx.fillText(diocese, W / 2, H * (msg ? 0.57 : 0.47), maxW);
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.round((isPortrait ? 76 : 62) * scale)}px "Nanum Myeongjo", serif`;
+        ctx.fillText(name, W / 2, H * (msg ? (diocese ? 0.66 : 0.60) : (diocese ? 0.55 : 0.50)), maxW);
+      } else {
+        const lines = msg.split('\n').map(s => s.trim()).filter(Boolean);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 ${Math.round((isPortrait ? 46 : 40) * scale)}px "Nanum Myeongjo", serif`;
+        lines.forEach((l, i) => ctx.fillText(l, W / 2, H * 0.40 + i * (isPortrait ? 68 : 58) * scale, maxW));
+        ctx.fillStyle = '#fceac2';
+        ctx.font = `800 ${Math.round((isPortrait ? 66 : 52) * scale)}px "Nanum Myeongjo", serif`;
+        ctx.fillText(name, W / 2, H * 0.62, maxW);
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.font = `400 ${Math.round((isPortrait ? 24 : 16) * scale)}px "Nanum Myeongjo", serif`;
+      ctx.fillText('가톨릭 나눔영상', W / 2, H * 0.90);
+      ctx.restore();
+    }
+
+    document.fonts.ready.then(drawEnding);
+
+    playOverlay.addEventListener('click', () => {
+      playOverlay.style.display = 'none';
+      canvas.classList.remove('show');
+      replayBtn.style.display = 'none';
+      video.play();
+    });
+
+    video.addEventListener('play', () => {
+      playOverlay.style.display = 'none';
+      canvas.classList.remove('show');
+      replayBtn.style.display = 'none';
+    });
+
+    video.addEventListener('ended', () => {
+      drawEnding();
+      setTimeout(() => {
+        canvas.classList.add('show');
+        replayBtn.style.display = 'inline-block';
+      }, 650);
+    });
+
+    replayBtn.addEventListener('click', () => {
+      canvas.classList.remove('show');
+      replayBtn.style.display = 'none';
+      video.currentTime = 0;
+      video.play();
+    });
+  </script>
+</body>
+</html>

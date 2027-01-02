@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>가톨릭 나눔영상 — 전국 성당·신자 이름 넣기 스튜디오</title>
+  <title>가톨릭 나눔영상 — 내 세례명·성당 이름 넣어 복음 나누기</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://catholicnanum.github.io/" />
-  <meta property="og:title" content="가톨릭 나눔영상 — 전국 성당·신자 이름 넣어 무료 만들기" />
-  <meta property="og:description" content="전국 모든 성당과 신자 누구나! 우리 성당 이름 · 내 세례명 · 새해/축일 인사를 넣어 10초 만에 1080p 고화질 영상을 무료 다운로드하세요." />
-  <meta property="og:image" content="https://catholicnanum.github.io/og-thumb.jpg" />
+  <meta property="og:title" content="가톨릭 나눔영상 — 내 세례명 · 성당 이름 넣어 복음 나누기" />
+  <meta property="og:description" content="① 내 세례명 넣어 소중한 분께 3초 만에 카톡 보내기 ② 우리 성당 이름·로고 넣어 미사 전 상영 및 나눔" />
+  <meta property="og:image" content="https://catholicnanum.github.io/og-thumb.jpg?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=14" />
 </head>
 <body>
   <header class="hero">
-    <div class="badge">전국 천주교 본당 · 신자 무료 나눔</div>
+    <div class="badge">복음을 나누는 따뜻한 영상</div>
     <h1>가톨릭 나눔영상</h1>
-    <p class="subtitle">별도 편집 앱 없이, <strong>성당 이름·로고</strong>나 <strong>내 세례명</strong>을 넣어<br />10초 만에 완성 영상을 무료 다운로드하고 카톡·카페에 나눠보세요.</p>
+    <p class="subtitle"><strong>① 내 세례명</strong>을 넣어 소중한 분께 3초 만에 보내거나,<br /><strong>② 우리 성당 이름</strong>을 넣어 함께 나눠보세요.</p>
   </header>
 
   <main class="container">
@@ -34,90 +34,115 @@
           <small>16:9 · 성당 상영 · 풀버전</small>
         </button>
         <button class="campaign-btn" data-id="shim_shorts" data-ratio="9:16" data-src="videos/shim_shorts_body.mp4" data-dur="50.8" data-title="쉼편 — 50초 세로 쇼츠">
-          <span class="ep-tag">1편 · 쇼츠 (세로 · 카톡추천)</span>
+          <span class="ep-tag">1편 · 50초 세로 (카톡 추천)</span>
           <strong>📱 쉼편 50초</strong>
-          <small>9:16 · 27MB · 초고속 공유</small>
+          <small>9:16 · 가볍고 빠른 나눔</small>
         </button>
-        <button class="campaign-btn coming-soon" data-id="happy" data-ratio="16:9" data-src="videos/happy_body.mp4" data-dur="230.65" data-title="행복편 — 마음이 깨끗한 사람들" disabled>
-          <span class="ep-tag">2편 · 공개 예정</span>
+        <button class="campaign-btn coming-soon" data-id="happy" data-ratio="16:9" data-src="videos/happy_body.mp4" data-dur="170.5" data-title="행복편 — 너희는 웃게 될 것이다" disabled>
+          <span class="ep-tag">2편 · 곧 공개</span>
           <strong>행복편</strong>
-          <small>마태오 5,8 · 수채화</small>
+          <small>루카 6,21 · 점토 스톱모션</small>
         </button>
-        <button class="campaign-btn coming-soon" data-id="hand" data-ratio="16:9" data-src="videos/hand_body.mp4" data-dur="243.95" data-title="손편 — 두려워하지 마라" disabled>
+        <button class="campaign-btn coming-soon" data-id="hand" data-ratio="16:9" data-src="videos/hand_body.mp4" data-dur="170.0" data-title="손편 — 두려워하지 마라" disabled>
           <span class="ep-tag">3편 · 공개 예정</span>
           <strong>손편</strong>
-          <small>이사야 41,13 · 시네마</small>
+          <small>이사야 41,13 · 미니어처</small>
         </button>
       </div>
     </section>
 
-    <!-- 2. 모드 & 문구 입력 -->
+    <!-- 2. 1번 개인 보내기 vs 2번 성당·사무처용 명확 분리 -->
     <section class="card">
       <div class="step-label">STEP 2</div>
-      <h2>맨 마지막 5초에 들어갈 내용을 입력하세요</h2>
+      <h2>누구의 이름으로 보내시나요?</h2>
 
       <div class="mode-tabs">
-        <button class="mode-tab active" data-mode="parish">⛪ 본당용 (성당 이름 · 로고)</button>
-        <button class="mode-tab" data-mode="personal">🙏 개인 신자 선물용 (이름 · 세례명)</button>
+        <button class="mode-tab active" data-mode="personal">
+          <span class="tab-num">1</span>
+          <span>🙏 개인 보내기<small>내 세례명 · 이름</small></span>
+        </button>
+        <button class="mode-tab" data-mode="parish">
+          <span class="tab-num">2</span>
+          <span>⛪ 성당 · 사무처용<small>우리 성당 이름 · 로고</small></span>
+        </button>
       </div>
 
-      <div class="preset-row">
-        <span class="preset-label">추천 문구</span>
-        <button type="button" id="newYearPresetBtn" class="preset-chip preset-newyear">🎍 2027 새해 인사</button>
-        <button type="button" id="feastPresetBtn" class="preset-chip">✝️ 영명축일 축하</button>
-        <button type="button" id="defaultPresetBtn" class="preset-chip">✨ 기본 문구</button>
-      </div>
+      <!-- 1번: 개인 보내기 (기본 화면 — 입력칸 딱 1개!) -->
+      <div id="personalFields" class="field-group">
+        <label class="main-input-label">
+          <span>내 이름 · 세례명 <small>(영상 맨 끝에 이 이름이 뜹니다)</small></span>
+          <input type="text" id="senderInput" placeholder="예: 라파엘 드림, 마리아 올림" value="라파엘 드림" maxlength="24" />
+        </label>
 
-      <div id="parishFields" class="field-group">
-        <label>
-          <span>성당 이름 <small>(필수 · 입력하면 교구가 자동 추천됩니다)</small></span>
-          <input type="text" id="parishInput" placeholder="예: 서대문성당, 서판교성당, 명동성당" value="○○성당" maxlength="20" />
-        </label>
-        <label>
-          <span>교구명 <small>(자동 인식 · 직접 수정/선택 가능)</small></span>
-          <input type="text" id="dioceseInput" list="dioceseList" placeholder="예: 천주교 서울대교구 (비워두면 생략)" value="천주교 ○○교구" maxlength="24" />
-          <datalist id="dioceseList">
-            <option value="천주교 서울대교구"></option>
-            <option value="천주교 수원교구"></option>
-            <option value="천주교 인천교구"></option>
-            <option value="천주교 의정부교구"></option>
-            <option value="천주교 춘천교구"></option>
-            <option value="천주교 원주교구"></option>
-            <option value="천주교 대전교구"></option>
-            <option value="천주교 청주교구"></option>
-            <option value="천주교 대구대교구"></option>
-            <option value="천주교 부산교구"></option>
-            <option value="천주교 마산교구"></option>
-            <option value="천주교 안동교구"></option>
-            <option value="천주교 광주대교구"></option>
-            <option value="천주교 전주교구"></option>
-            <option value="천주교 제주교구"></option>
-            <option value="천주교 군종교구"></option>
-          </datalist>
-        </label>
-        <label>
-          <span>성당 한 줄 인사 <small>(선택 · 엔터로 줄바꿈 가능)</small></span>
-          <textarea id="parishGreetingInput" rows="2" placeholder="예: 주님의 은총과 평화가 가득하시길 기원합니다" maxlength="60"></textarea>
-        </label>
-        <label class="file-label">
-          <span>성당 로고 이미지 <small>(선택 · PNG/JPG)</small></span>
-          <div class="file-row">
-            <input type="file" id="logoFile" accept="image/*" />
-            <button type="button" id="clearLogoBtn" class="btn-ghost" style="display:none;">로고 지우기</button>
-          </div>
-        </label>
-      </div>
-
-      <div id="personalFields" class="field-group" style="display:none;">
-        <label>
-          <span>전하고 싶은 인사 <small>(새해 · 영명축일 · 감사 · 엔터로 줄바꿈 가능)</small></span>
-          <textarea id="greetingInput" rows="2" placeholder="예: 오늘도 주님의 평화가 함께하시길 기도합니다" maxlength="60">오늘도 주님의 평화가
+        <details class="more-options">
+          <summary>⚙️ 인사말 · 배경 톤 더 꾸미기 (선택)</summary>
+          <div class="more-body">
+            <div class="preset-row">
+              <span class="preset-label">추천 문구</span>
+              <button type="button" class="preset-chip preset-newyear" data-preset="newyear">🎍 2027 새해 인사</button>
+              <button type="button" class="preset-chip" data-preset="feast">✝️ 영명축일 축하</button>
+              <button type="button" class="preset-chip" data-preset="default">✨ 기본 문구</button>
+            </div>
+            <label>
+              <span>전하고 싶은 인사 <small>(엔터로 줄바꿈 가능)</small></span>
+              <textarea id="greetingInput" rows="2" placeholder="예: 오늘도 주님의 평화가 함께하시길 기도합니다" maxlength="60">오늘도 주님의 평화가
 함께하시길 기도합니다</textarea>
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <!-- 2번: 성당 · 사무처용 (명확 분리) -->
+      <div id="parishFields" class="field-group" style="display:none;">
+        <label class="main-input-label">
+          <span>성당 이름 <small>(입력하면 교구가 자동으로 채워집니다)</small></span>
+          <input type="text" id="parishInput" placeholder="예: 서판교성당, 명동성당, 서대문성당" value="○○성당" maxlength="20" />
         </label>
-        <label>
-          <span>보내는 사람 (이름 · 세례명)</span>
-          <input type="text" id="senderInput" placeholder="예: 라파엘 드림" value="라파엘 드림" maxlength="24" />
-        </label>
+
+        <details class="more-options">
+          <summary>⚙️ 교구 · 인사말 · 성당 로고 더 꾸미기 (선택)</summary>
+          <div class="more-body">
+            <label>
+              <span>교구명 <small>(자동 인식 · 직접 수정 가능)</small></span>
+              <input type="text" id="dioceseInput" list="dioceseList" placeholder="예: 천주교 서울대교구 (비워두면 생략)" value="천주교 ○○교구" maxlength="24" />
+              <datalist id="dioceseList">
+                <option value="천주교 서울대교구"></option>
+                <option value="천주교 수원교구"></option>
+                <option value="천주교 인천교구"></option>
+                <option value="천주교 의정부교구"></option>
+                <option value="천주교 춘천교구"></option>
+                <option value="천주교 원주교구"></option>
+                <option value="천주교 대전교구"></option>
+                <option value="천주교 청주교구"></option>
+                <option value="천주교 대구대교구"></option>
+                <option value="천주교 부산교구"></option>
+                <option value="천주교 마산교구"></option>
+                <option value="천주교 안동교구"></option>
+                <option value="천주교 광주대교구"></option>
+                <option value="천주교 전주교구"></option>
+                <option value="천주교 제주교구"></option>
+                <option value="천주교 군종교구"></option>
+              </datalist>
+            </label>
+            <div class="preset-row">
+              <span class="preset-label">추천 문구</span>
+              <button type="button" class="preset-chip preset-newyear" data-preset="newyear">🎍 2027 새해 인사</button>
+              <button type="button" class="preset-chip" data-preset="feast">✝️ 영명축일 축하</button>
+              <button type="button" class="preset-chip" data-preset="default">✨ 기본 문구</button>
+            </div>
+            <label>
+              <span>성당 한 줄 인사 <small>(선택 · 엔터로 줄바꿈 가능)</small></span>
+              <textarea id="parishGreetingInput" rows="2" placeholder="예: 주님의 은총과 평화가 가득하시길 기원합니다" maxlength="60"></textarea>
+            </label>
+            <label class="file-label">
+              <span>성당 로고 이미지 <small>(성당 상영용 MP4에 함께 들어갑니다)</small></span>
+              <div class="file-row">
+                <input type="file" id="logoFile" accept="image/*" />
+                <button type="button" id="clearLogoBtn" class="btn-ghost" style="display:none;">로고 지우기</button>
+              </div>
+            </label>
+          </div>
+        </details>
       </div>
 
       <div class="bg-picker">
@@ -131,10 +156,27 @@
       </div>
     </section>
 
-    <!-- 3. 실시간 미리보기 & 다운로드 -->
+    <!-- 3. 3초 바로 보내기 (최우선) & 성당 상영용 영상 받기 -->
     <section class="card preview-card">
       <div class="step-label">STEP 3</div>
-      <h2>실시간 엔딩 미리보기</h2>
+      <h2>3초 만에 보내기 · 미리보기</h2>
+
+      <!-- 최우선 액션: 3초 링크 보내기 -->
+      <div class="share-hero-box">
+        <button type="button" id="shareLinkBtn" class="btn-kakao">
+          💌 카톡으로 바로 보내기 (링크 복사)
+        </button>
+        <p class="share-hint">
+          파일 저장 없이 <strong>0.1초 만에 전용 링크</strong>가 복사됩니다. 카톡·문자·WhatsApp에 붙여넣기만 하면 받는 분 화면 끝에 내 이름이 뜹니다.
+        </p>
+        <div id="shareResultBox" class="share-result-box" style="display:none;">
+          <p class="share-result-msg" id="shareResultMsg">✅ 전용 링크가 복사되었습니다! 카톡방에 바로 붙여넣기 하세요.</p>
+          <div class="share-result-actions">
+            <a id="openGiftLinkBtn" href="#" target="_blank" rel="noopener" class="btn-mini">👀 받는 사람 화면 미리보기</a>
+            <button type="button" id="nativeShareBtn" class="btn-mini btn-mini-accent" style="display:none;">📤 카톡 · 문자 앱 바로 열기</button>
+          </div>
+        </div>
+      </div>
 
       <div class="stage-wrap">
         <canvas id="previewCanvas" width="1280" height="720"></canvas>
@@ -147,9 +189,13 @@
         <button type="button" id="downloadCardBtn" class="btn-secondary">🖼 엔딩 카드 이미지 저장</button>
       </div>
 
-      <button type="button" id="exportVideoBtn" class="btn-primary">
-        ✨ 내 이름이 들어간 완성 영상 만들기 (MP4 다운로드)
-      </button>
+      <!-- 2순위: 성당 TV/프로젝터 상영용 MP4 파일 저장 -->
+      <div class="mp4-section">
+        <button type="button" id="exportVideoBtn" class="btn-primary">
+          ⛪ 성당 상영 · 보관용 완성 영상 받기 (1080p MP4)
+        </button>
+        <p class="mp4-hint">미사 전 성당 TV·프로젝터 상영이나 직접 파일 보관이 필요할 때 사용하세요.</p>
+      </div>
 
       <div id="progressBox" class="progress-box" style="display:none;">
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -157,16 +203,16 @@
       </div>
 
       <p class="license-note">
-        🙏 본 영상은 <strong>전국 천주교(가톨릭) 본당·단체·신자</strong> 누구나 비상업적 복음화·사목 목적으로 무료 다운로드 및 공유하실 수 있습니다. (별도 허락 불필요)
+        🙏 본 영상은 <strong>전국 천주교(가톨릭) 본당·단체·신자</strong> 누구나 복음화·사목·나눔 목적으로 자유롭게 보내고 상영하실 수 있습니다.
       </p>
     </section>
   </main>
 
   <footer class="footer">
-    가톨릭 나눔영상 · 전국 모든 성당이 함께 나누는 월간 복음화 캠페인
+    가톨릭 나눔영상 · 함께 복음을 나누는 월간 영상 캠페인
   </footer>
 
   <script src="vendor/ffmpeg/ffmpeg.js"></script>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
