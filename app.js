@@ -202,12 +202,30 @@ shareLinkBtn.addEventListener('click', async () => {
     ? (parishInput.value.trim() || '우리성당')
     : (senderInput.value.trim() || '라파엘 드림');
 
-  const copied = await copyTextSafe(lastGiftUrl);
+  const shareText = state.mode === 'parish'
+    ? `${senderLabel}에서 따뜻한 복음 영상을 나눕니다 🙏`
+    : `${senderLabel} · 따뜻한 복음 영상을 보냅니다 🙏`;
+
+  let sharedNatively = false;
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: `가톨릭 나눔영상 — ${senderLabel}`,
+        text: shareText,
+        url: lastGiftUrl
+      });
+      sharedNatively = true;
+    } catch {}
+  }
+
+  const copied = sharedNatively ? true : await copyTextSafe(lastGiftUrl);
   shareResultBox.style.display = 'block';
   openGiftLinkBtn.href = lastGiftUrl;
-  shareResultMsg.textContent = copied
-    ? `✅ [${senderLabel}] 전용 링크가 복사되었습니다! 카톡방에 바로 붙여넣기 하세요.`
-    : `✅ [${senderLabel}] 전용 링크가 준비되었습니다! 아래 버튼으로 공유해 보세요.`;
+  shareResultMsg.textContent = sharedNatively
+    ? `✅ [${senderLabel}] 전송 완료! 아래에서 받는 분 화면도 확인해 보세요.`
+    : (copied
+      ? `✅ [${senderLabel}] 전용 링크가 복사되었습니다! 카톡방에 바로 붙여넣기 하세요.`
+      : `✅ [${senderLabel}] 전용 링크가 준비되었습니다!`);
 
   if (navigator.share) {
     nativeShareBtn.style.display = 'inline-flex';
@@ -241,8 +259,8 @@ function setMode(mode) {
   document.getElementById('parishFields').style.display = state.mode === 'parish' ? 'flex' : 'none';
   document.getElementById('personalFields').style.display = state.mode === 'personal' ? 'flex' : 'none';
   shareLinkBtn.textContent = state.mode === 'parish'
-    ? '💌 본당 단톡방에 바로 보내기 (링크 복사)'
-    : '💌 카톡으로 바로 보내기 (링크 복사)';
+    ? '💌 본당 단톡방에 바로 보내기'
+    : '💌 카톡 · 문자로 바로 보내기';
   shareResultBox.style.display = 'none';
   renderPreview();
 }
